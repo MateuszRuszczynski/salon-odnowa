@@ -6,7 +6,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   <div id="chat-panel" class="panel" role="dialog" aria-label="Asystentka Odnowa">
     <div class="bg-ink px-5 py-4 text-white">
       <p class="font-serif text-lg">Asystentka Odnowa</p>
-      <p class="text-sm text-white/70">Zabiegi, ceny i pielęgnacja</p>
+      <p class="text-sm text-white/70">Automatyczne odpowiedzi AI</p>
     </div>
     <div class="log" role="log" aria-live="polite">
       <div class="msg bot">Cześć! Zapytaj mnie o zabiegi, ceny lub pielęgnację rzęs.</div>
@@ -18,6 +18,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
       <input class="min-w-0 flex-1 rounded-full bg-cream px-4 py-2 text-base" placeholder="Napisz wiadomość…" aria-label="Wiadomość" maxlength="1000" required />
       <button type="submit" class="btn btn-primary btn-sm">Wyślij</button>
     </form>
+    <p class="px-4 pb-2 text-center text-xs text-muted">Wiadomości przetwarza zewnętrzna usługa AI (Groq). Nie podawaj danych wrażliwych.</p>
   </div>
   <div class="teaser">
     <button type="button" class="teaser-open">Masz pytanie o zabiegi lub ceny? Chętnie pomogę ✨</button>

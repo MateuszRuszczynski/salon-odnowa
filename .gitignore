@@ -6,6 +6,5 @@ venv/
 *.egg-info/
 dist/
 .uv/
-decisions.md
 docs
 .DS_Store

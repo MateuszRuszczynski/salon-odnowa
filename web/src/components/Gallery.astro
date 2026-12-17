@@ -26,7 +26,6 @@ const items = await Promise.all(
 ---
 <section id="efekty" class="section">
   <div class="wrap">
-    <p class="eyebrow">Realizacje</p>
     <h2 class="h2">Efekty prosto z salonu</h2>
 
     <ul class="mt-10 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
@@ -44,23 +43,41 @@ const items = await Promise.all(
 
   <dialog class="lightbox" aria-label="Powiększone zdjęcie">
     <figure>
-      <img alt="" />
-      <figcaption class="mt-3 text-center text-white"></figcaption>
+      <div class="stage"><img alt="" draggable="false" /></div>
+      <figcaption class="mt-3 text-center text-white" aria-live="polite"></figcaption>
     </figure>
-    <button type="button" class="btn btn-secondary btn-sm close">Zamknij</button>
+    <div class="mt-4 flex items-center justify-center gap-3">
+      <button type="button" class="btn btn-secondary btn-sm prev" aria-label="Poprzednie zdjęcie">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7" /></svg>
+      </button>
+      <button type="button" class="btn btn-secondary btn-sm close">Zamknij</button>
+      <button type="button" class="btn btn-secondary btn-sm next" aria-label="Następne zdjęcie">
+        <svg viewBox="0 0 24 24" class="size-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7" /></svg>
+      </button>
+    </div>
   </dialog>
 </section>
 
 <style>
+  .shot button { transition: transform 140ms var(--ease-out); }
+  .shot button:active { transform: scale(0.98); }
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    .shot :global(img) { transition: transform 300ms var(--ease-out); }
+    .shot button:hover :global(img) { transform: scale(1.03); }
+  }
   .lightbox {
     margin: auto; padding: 0; border: 0; background: transparent; overflow: visible;
-    max-width: min(92vw, 44rem); text-align: center;
+    width: min(92vw, 44rem); max-width: none; text-align: center;
   }
-  .lightbox img { max-height: 72vh; width: auto; max-width: 100%; margin-inline: auto; border-radius: 1rem; }
+  .stage { display: flex; align-items: center; justify-content: center; height: min(70dvh, calc(100dvh - 11rem)); }
+  .lightbox img {
+    max-height: 100%; max-width: 100%; border-radius: 1rem;
+    cursor: grab; user-select: none; touch-action: pan-y pinch-zoom;
+  }
+  .lightbox img:active { cursor: grabbing; }
   .lightbox::backdrop { background: rgb(27 22 19 / 0.82); }
   .lightbox[open]::backdrop { transition: opacity 200ms ease; @starting-style { opacity: 0; } }
   .lightbox[data-closing]::backdrop { opacity: 0; }
-  .close { margin-top: 1rem; }
 </style>
 
 <script>
@@ -69,10 +86,16 @@ const items = await Promise.all(
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
   const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const stage = dialog.querySelector<HTMLElement>('.stage')!;
   const full = dialog.querySelector('img')!;
   const caption = dialog.querySelector('figcaption')!;
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('#efekty [data-full]')];
   const transition = { type: spring, bounce: 0, duration: 0.4 } as const;
-  let origin: HTMLElement | null = null;
+  let index = 0;
+  let request = 0;
+  let running: ReturnType<typeof animate> | null = null;
+  let drag: { id: number; x: number; time: number } | null = null;
+  let dragged = false;
 
   if (!reduce.matches) {
     document.querySelectorAll<HTMLElement>('#efekty .shot').forEach((el, i) => {
@@ -87,8 +110,32 @@ const items = await Promise.all(
     });
   }
 
+  function reset() {
+    running?.stop();
+    full.style.transform = full.style.opacity = '';
+  }
+
+  function fill(next: number) {
+    index = (next + buttons.length) % buttons.length;
+    const button = buttons[index];
+    full.src = button.dataset.full!;
+    full.alt = caption.textContent = button.dataset.label!;
+    [1, -1].forEach((step) => (new Image().src = buttons[(index + step + buttons.length) % buttons.length].dataset.full!));
+  }
+
+  async function show(next: number, direction: number) {
+    const ticket = ++request;
+    const slide = direction !== 0 && !reduce.matches;
+    reset();
+    if (slide) full.style.opacity = '0';
+    fill(next);
+    await full.decode().catch(() => {});
+    if (ticket !== request || !slide) return;
+    running = animate(full, { opacity: [0, 1], transform: [`translateX(${direction * 24}px)`, 'translateX(0px)'] }, { duration: 0.2, ease: [0.23, 1, 0.32, 1] });
+  }
+
   function toOrigin() {
-    const from = origin!.getBoundingClientRect();
+    const from = buttons[index].getBoundingClientRect();
     const current = full.style.transform;
     full.style.transform = 'none';
     const to = full.getBoundingClientRect();
@@ -98,30 +145,69 @@ const items = await Promise.all(
     return `translate(${x}px, ${y}px) scale(${from.width / to.width})`;
   }
 
-  document.querySelectorAll<HTMLButtonElement>('#efekty [data-full]').forEach((button) => {
+  buttons.forEach((button, i) => {
     button.addEventListener('click', async (e) => {
-      origin = button;
-      full.src = button.dataset.full!;
-      full.alt = caption.textContent = button.dataset.label!;
       delete dialog.dataset.closing;
+      reset();
+      fill(i);
       await full.decode().catch(() => {});
-      full.style.transform = '';
       dialog.showModal();
       if (e.detail === 0 || reduce.matches) return;
-      animate(full, { transform: [toOrigin(), 'translate(0px, 0px) scale(1)'] }, transition);
+      running = animate(full, { transform: [toOrigin(), 'translate(0px, 0px) scale(1)'] }, transition);
     });
   });
 
   async function close(fromPointer: boolean) {
-    if (fromPointer && !reduce.matches && origin) {
+    const rect = buttons[index].getBoundingClientRect();
+    if (fromPointer && !reduce.matches && rect.bottom > 0 && rect.top < window.innerHeight) {
       dialog.dataset.closing = '';
       await animate(full, { transform: toOrigin() }, { ...transition, duration: 0.3 });
     }
     dialog.close();
+    buttons[index].focus({ preventScroll: true });
   }
 
   dialog.addEventListener('click', (e) => {
     const target = e.target as Element;
-    if (target === dialog || target.closest('.close') || target === full) close(e.detail > 0);
+    const button = target.closest('.prev, .next');
+    if (button) {
+      const step = button.classList.contains('next') ? 1 : -1;
+      show(index + step, e.detail === 0 ? 0 : step);
+      return;
+    }
+    if (target === full && dragged) return;
+    if (target === dialog || target === stage || target === full || target.closest('.close')) close(e.detail > 0);
   });
+
+  dialog.addEventListener('keydown', (e) => {
+    const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+    if (step) show(index + step, 0);
+  });
+
+  full.addEventListener('pointerdown', (e) => {
+    if (drag || e.button !== 0) return;
+    reset();
+    dragged = false;
+    drag = { id: e.pointerId, x: e.clientX, time: e.timeStamp };
+    full.setPointerCapture(e.pointerId);
+  });
+  full.addEventListener('pointermove', (e) => {
+    if (drag?.id !== e.pointerId) return;
+    const x = e.clientX - drag.x;
+    if (Math.abs(x) > 8) dragged = true;
+    if (dragged) full.style.transform = `translateX(${x}px)`;
+  });
+  function release(e: PointerEvent) {
+    if (drag?.id !== e.pointerId) return;
+    const x = e.clientX - drag.x;
+    const velocity = Math.abs(x) / (e.timeStamp - drag.time);
+    drag = null;
+    if (!dragged) return;
+    const swiped = e.type === 'pointerup' && (Math.abs(x) > 60 || (velocity > 0.11 && Math.abs(x) > 20));
+    const step = x < 0 ? 1 : -1;
+    if (swiped) show(index + step, step);
+    else running = animate(full, { transform: 'translateX(0px)' }, transition);
+  }
+  full.addEventListener('pointerup', release);
+  full.addEventListener('pointercancel', release);
 </script>

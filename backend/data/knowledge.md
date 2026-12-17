@@ -23,9 +23,6 @@ precyzję, jakość i podkreślanie naturalnego piękna.
 
 ## Zabiegi i cennik
 
-> Cennik pochodzi z marca 2025. Przed podaniem ceny warto zaznaczyć,
-> że ceny mogą ulec zmianie — klientka powinna potwierdzić telefonicznie.
-
 ### Rzęsy i brwi
 
 - Stylizacja rzęs (1:1, objętość, mega volume, wispy, mokry efekt, 8D): 160 zł

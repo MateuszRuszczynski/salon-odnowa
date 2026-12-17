@@ -9,6 +9,7 @@ export const site = {
 };
 
 export const nav = [
+  { href: '#opisy', label: 'Zabiegi' },
   { href: '#zabiegi', label: 'Cennik' },
   { href: '#efekty', label: 'Efekty' },
   { href: '#o-mnie', label: 'O mnie' },
@@ -62,8 +63,25 @@ export const categories: { id: string; label: string; items: Item[] }[] = [
   },
 ];
 
+// Opisy zabiegów: z dużym zdjęciem i bez
+export const featured = [
+  { name: 'Stylizacja rzęs', text: 'Podkreśl swoje spojrzenie i ciesz się pięknymi rzęsami każdego dnia. Od subtelnych stylizacji 1:1 po efektowne objętości, mega volume, wispy i mokry efekt. Każda stylizacja dobierana jest indywidualnie do urody oraz kształtu oka.', price: 'od 160 zł', image: 'instagram-06-rzesy-8d.jpg', alt: 'Stylizacja rzęs' },
+  { name: 'Lifting i laminacja rzęs', text: 'Idealne rozwiązanie dla miłośniczek naturalnego piękna. Zabieg podkreśla, unosi i podkręca naturalne rzęsy, nadając spojrzeniu świeżości.', price: 'od 120 zł', image: 'instagram-07-lifting-rzes-laminacja-brwi-przed-po.jpg', alt: 'Lifting rzęs i laminacja brwi, przed i po' },
+  { name: 'Stylizacja i laminacja brwi', text: 'Odpowiednio dobrany kształt, kolor i ułożenie włosków pozwalają podkreślić rysy twarzy oraz nadać brwiom estetyczny wygląd.', price: 'od 120 zł', image: 'instagram-04-laminacja-brwi-i-rzesy.jpg', alt: 'Laminacja brwi i stylizacja rzęs' },
+  { name: 'Oczyszczanie wodorowe', text: 'Wieloetapowy zabieg wspierający oczyszczenie, odświeżenie i nawilżenie skóry. Doskonały wybór dla osób, które pragną zadbać o kondycję swojej cery i przywrócić jej naturalny blask.', price: '150–200 zł', image: 'facebook-03-zabieg-na-twarz-przed-po.jpg', alt: 'Zabieg na twarz, przed i po' },
+  { name: 'Peelingi chemiczne Peel Mission', text: 'Indywidualnie dobrane terapie kwasowe wspierające pielęgnację skóry z niedoskonałościami, przebarwieniami, oznakami starzenia oraz nierówną strukturą.', price: '200–250 zł', image: 'instagram-05-terapia-peptydowa-przed-po.jpg', alt: 'Terapia peptydowa, przed i po' },
+];
+
+export const treatments = [
+  { name: 'Mezoterapia mikroigłowa', text: 'Zabieg stymulujący naturalne procesy regeneracyjne skóry, wspierający poprawę jej jędrności, elastyczności i struktury.', price: 'od 300 zł' },
+  { name: 'Mezoterapia igłowa', text: 'Zabieg ukierunkowany na poprawę nawilżenia i kondycji skóry. Preparaty dobierane są indywidualnie do potrzeb oraz obszaru zabiegowego, po odpowiedniej kwalifikacji.', price: 'wycena indywidualna' },
+  { name: 'Zabieg bankietowy', text: 'Idealne przygotowanie skóry przed ważnym wydarzeniem. Pielęgnacja ukierunkowana na nawilżenie, rozświetlenie i świeży wygląd cery.', price: 'od 200 zł' },
+  { name: 'Presoterapia – drenaż limfatyczny', text: 'Zabieg wykorzystujący kontrolowany ucisk pneumatyczny, wspierający przepływ limfy oraz pomagający zmniejszyć uczucie ciężkości nóg.', price: '50–100 zł' },
+  { name: 'Terapia światłem LED', text: 'Uzupełnienie profesjonalnych zabiegów pielęgnacyjnych, wspierające kondycję i regenerację skóry.', price: 'wycena indywidualna' },
+];
+
 export const faq = [
-  { q: 'Jak umówić wizytę?', a: 'Wizyty umawiamy wyłącznie telefonicznie pod numerem 789 324 044. Możesz też napisać na Facebooku lub Instagramie.' },
+  { q: 'Jak umówić wizytę?', a: 'Zadzwoń pod 789 324 044 albo napisz do mnie na Facebooku lub Instagramie.' },
   { q: 'Jak długo trzymają się przedłużane rzęsy?', a: 'Przy odpowiedniej pielęgnacji 3–4 tygodnie. Po tym czasie zalecane jest uzupełnienie.' },
   { q: 'Jak pielęgnować rzęsy po zabiegu?', a: 'Przez pierwsze 24–48 godzin unikaj wody i pary. Nie pocieraj oczu, śpij na plecach lub boku. Do demakijażu używaj płynu micelarnego bez oleju i regularnie czesz rzęsy szczoteczką.' },
   { q: 'Czy zabiegi są bezpieczne dla wrażliwej skóry?', a: 'Tak. Każdy zabieg poprzedza konsultacja, podczas której dobieram metodę i preparaty do Twojej skóry. W razie wątpliwości wykonuję test alergiczny.' },

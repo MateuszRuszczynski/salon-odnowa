@@ -1,0 +1,88 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { featured, treatments, site } from '../data/site';
+
+const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true, import: 'default' });
+---
+<section id="opisy" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Oferta</p>
+    <h2 class="h2">Zabiegi</h2>
+    <p class="lead mt-4 max-w-xl">Każdy zabieg dobieram indywidualnie – do Twojej urody, potrzeb i oczekiwań.</p>
+
+    <ol class="stack mt-12">
+      {featured.map((t, i) => (
+        <li style={`--i: ${i}`}>
+          <article class={`card grid overflow-hidden rounded-[2rem] md:grid-cols-2 ${i % 2 ? 'bg-ink text-white' : 'bg-white'}`}>
+            <div class={`aspect-square overflow-hidden ${i % 2 ? 'md:order-last' : ''}`}>
+              <Image src={images[`../assets/${t.image}`]} alt={t.alt} widths={[480, 800, 1104]} sizes="(min-width: 768px) 36rem, 100vw" class="h-full w-full object-cover" />
+            </div>
+            <div class="flex flex-col justify-center p-7 md:p-12">
+              <span class={`font-serif text-5xl ${i % 2 ? 'text-gold-light' : 'text-gold'}`} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-4 text-2xl font-medium text-balance md:text-4xl md:leading-tight">{t.name}</h3>
+              <p class={`mt-4 text-lg leading-relaxed ${i % 2 ? 'text-white/75' : 'text-muted'}`}>{t.text}</p>
+              <div class={`mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 ${i % 2 ? 'border-white/15' : 'border-line'}`}>
+                <p class={`text-2xl font-medium tabular-nums ${i % 2 ? 'text-gold-light' : 'text-gold'}`}>{t.price}</p>
+                <a href={site.tel} class={`btn ${i % 2 ? 'btn-secondary text-ink' : 'btn-primary'}`} aria-label={`Umów wizytę: ${t.name}`}>Umów wizytę</a>
+              </div>
+            </div>
+          </article>
+        </li>
+      ))}
+    </ol>
+
+    <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+      {treatments.map((t, i) => (
+        <li class={`tile flex flex-col rounded-3xl p-7 ${i === 0 ? 'bg-tint sm:col-span-2' : 'bg-white'}`}>
+          <h3 class="text-xl font-medium text-balance">{t.name}</h3>
+          <p class="mt-3 mb-6 text-muted">{t.text}</p>
+          <p class="mt-auto font-medium text-gold tabular-nums">{t.price}</p>
+        </li>
+      ))}
+    </ul>
+
+    <a href="#zabiegi" class="btn btn-secondary mt-8">Zobacz pełny cennik</a>
+  </div>
+</section>
+
+<style>
+  .stack { display: grid; gap: 1.5rem; }
+  .card { border: 1px solid var(--color-line); transform-origin: top center; }
+
+  /* Stos kart tylko tam, gdzie cała karta mieści się na ekranie */
+  @media (min-width: 768px) and (min-height: 46rem) {
+    .stack { gap: 6rem; }
+    .stack > li { position: sticky; top: calc(5.5rem + var(--i) * 0.75rem); }
+    .stack > li:focus-within { z-index: 1; }
+    .card { box-shadow: 0 -12px 40px rgb(27 22 19 / 0.1); }
+  }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { inView, scroll } from 'motion';
+
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    // Karta lekko się cofa, gdy nasuwa się na nią następna
+    const items = [...document.querySelectorAll<HTMLElement>('#opisy .stack > li')];
+    scroll(() => {
+      const rects = items.map((li) => li.getBoundingClientRect());
+      items.slice(0, -1).forEach((li, i) => {
+        const overlap = (rects[i].bottom - rects[i + 1].top) / rects[i].height;
+        const p = Math.min(Math.max(overlap, 0), 1);
+        li.querySelector<HTMLElement>('.card')!.style.transform = p ? `scale(${1 - p * 0.05})` : '';
+      });
+    });
+
+    // Małe kafle wjeżdżają przy pierwszym wejściu w ekran
+    document.querySelectorAll<HTMLElement>('#opisy .tile').forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      el.style.opacity = '0';
+      const stop = inView(el, () => {
+        animate(el, { opacity: [0, 1], transform: ['translateY(16px)', 'translateY(0px)'] }, { duration: 0.5, delay: (i % 3) * 0.06, ease: [0.23, 1, 0.32, 1] });
+        stop();
+      }, { amount: 0.2 });
+    });
+  }
+</script>

@@ -91,7 +91,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   const SEEN = 'odnowa-zaczepka';
   let timer = 0;
 
-  const seen = () => { try { return localStorage.getItem(SEEN) !== null; } catch { return false; } };
+  const seen = () => { try { return sessionStorage.getItem(SEEN) !== null; } catch { return false; } };
   const onScroll = () => { if (window.scrollY > window.innerHeight * 0.8) showTeaser(); };
   function stopWaiting() {
     clearTimeout(timer);
@@ -105,7 +105,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   function dismissTeaser() {
     stopWaiting();
     teaser.removeAttribute('data-show');
-    try { localStorage.setItem(SEEN, '1'); } catch {}
+    try { sessionStorage.setItem(SEEN, '1'); } catch {}
   }
   if (!seen()) {
     timer = window.setTimeout(showTeaser, 8000);

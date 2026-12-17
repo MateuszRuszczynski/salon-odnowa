@@ -191,6 +191,19 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     }
   }
 
+  type Turn = { role: 'user' | 'assistant'; content: string };
+  const MAX_MESSAGES = 10;
+  const MAX_MESSAGE_CHARS = 4000;
+  const MAX_HISTORY_CHARS = 12000;
+  let history: Turn[] = [];
+
+  function recent(turns: Turn[]) {
+    const kept = turns.slice(-MAX_MESSAGES);
+    const length = () => kept.reduce((sum, t) => sum + t.content.length, 0);
+    while (kept.length > 1 && (kept[0].role !== 'user' || length() > MAX_HISTORY_CHARS)) kept.shift();
+    return kept;
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const message = input.value.trim();
@@ -201,17 +214,20 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     add(message, 'user');
     const pending = add('Piszę…', 'bot');
     try {
+      const messages = recent([...history, { role: 'user', content: message }]);
       const res = await fetch('/api/chat', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ message }),
+        body: JSON.stringify({ messages }),
       });
       if (res.status === 429) {
         format(pending, 'Za dużo pytań naraz. Spróbuj za chwilę albo zadzwoń: 789 324 044.');
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
-      format(pending, (await res.json()).reply);
+      const { reply } = await res.json();
+      format(pending, reply);
+      history = [...messages, { role: 'assistant', content: reply.slice(0, MAX_MESSAGE_CHARS) }];
     } catch {
       pending.textContent = 'Nie udało się odpowiedzieć. Zadzwoń: 789 324 044.';
     } finally {

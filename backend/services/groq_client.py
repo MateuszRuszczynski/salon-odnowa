@@ -2,8 +2,10 @@ import logging
 import os
 
 from groq import AsyncGroq, GroqError
+from groq.types.chat import ChatCompletionMessageParam
 
 from backend.errors import LLMUnavailableError
+from backend.schemas import ChatMessage
 
 MODEL = "qwen/qwen3.8-27b"
 MAX_TOKENS = 1024
@@ -27,7 +29,19 @@ def get_client() -> AsyncGroq:
     return _client
 
 
-async def chat_completion(system_prompt: str, user_message: str) -> str:
+def build_messages(
+    system_prompt: str, history: list[ChatMessage]
+) -> list[ChatCompletionMessageParam]:
+    messages: list[ChatCompletionMessageParam] = [{"role": "system", "content": system_prompt}]
+    for message in history:
+        if message.role == "user":
+            messages.append({"role": "user", "content": message.content})
+        else:
+            messages.append({"role": "assistant", "content": message.content})
+    return messages
+
+
+async def chat_completion(system_prompt: str, history: list[ChatMessage]) -> str:
     client = get_client()
 
     try:
@@ -35,17 +49,14 @@ async def chat_completion(system_prompt: str, user_message: str) -> str:
             model=MODEL,
             max_tokens=MAX_TOKENS,
             temperature=TEMPERATURE,
-            messages=[
-                {"role": "system", "content": system_prompt},
-                {"role": "user", "content": user_message},
-            ],
+            messages=build_messages(system_prompt, history),
         )
     except GroqError as exc:
         logger.exception("Groq API call failed.")
         raise LLMUnavailableError from exc
 
     content = response.choices[0].message.content
-    if not content:
+    if not content or not content.strip():
         logger.warning("Groq returned an empty response.")
         return "Przepraszam, nie udało mi się wygenerować odpowiedzi."
     return str(content)

@@ -2,7 +2,7 @@ import os
 
 from groq import AsyncGroq
 
-MODEL = "llama-3.3-70b-versatile"
+MODEL = "qwen/qwen3.8-27b"
 MAX_TOKENS = 1024
 TEMPERATURE = 0.7
 

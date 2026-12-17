@@ -2,7 +2,7 @@
 import { site } from '../data/site';
 const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabiegu?', 'Jak się umówić?'];
 ---
-<div data-facebook={site.facebook} data-instagram={site.instagram} class="chat fixed right-4 bottom-24 z-40 md:right-6 md:bottom-6">
+<div data-facebook={site.facebook} data-instagram={site.instagram} class="chat fixed right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:right-6 md:bottom-6">
   <div id="chat-panel" class="panel" role="dialog" aria-label="Asystentka Odnowa">
     <div class="bg-ink px-5 py-4 text-white">
       <p class="font-serif text-lg">Asystentka Odnowa</p>
@@ -24,7 +24,15 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     <button type="button" class="teaser-open">Masz pytanie o zabiegi lub ceny? Chętnie pomogę ✨</button>
     <button type="button" class="teaser-close" aria-label="Zamknij podpowiedź">×</button>
   </div>
-  <button type="button" class="toggle btn btn-primary shadow-lg" aria-expanded="false" aria-controls="chat-panel">Zapytaj</button>
+  <button type="button" class="toggle btn btn-primary shadow-lg max-md:size-12 max-md:p-0! md:border-white/25" aria-expanded="false" aria-controls="chat-panel">
+    <svg viewBox="0 0 24 24" class="icon-chat size-5 text-gold-light md:hidden" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <path d="M4 6a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-7l-5 4v-4a2 2 0 0 1-2-2Z" />
+    </svg>
+    <svg viewBox="0 0 24 24" class="icon-close size-5 md:hidden" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </svg>
+    <span class="label max-md:sr-only">Zapytaj</span>
+  </button>
 </div>
 
 <style>
@@ -49,6 +57,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   .teaser[data-show] { transform: none; opacity: 1; visibility: visible; transition-duration: 300ms; }
   .teaser-open { flex: 1; padding: 0.875rem 0 0.875rem 1rem; text-align: left; font-size: 0.9375rem; line-height: 1.45; }
   .teaser-close { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; color: var(--color-muted); }
+  .toggle[aria-expanded='false'] .icon-close, .toggle[aria-expanded='true'] .icon-chat { display: none; }
   .toggle[data-pulse] { animation: pulse 1200ms var(--ease-out) 1; }
   @keyframes pulse {
     from { box-shadow: 0 0 0 0 rgb(212 185 122 / 0.9); }
@@ -89,7 +98,9 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   const teaser = root.querySelector<HTMLElement>('.teaser')!;
   const chips = log.querySelector<HTMLElement>('.chips')!;
   const SEEN = 'odnowa-zaczepka';
+  const TEASER_MS = 6000;
   let timer = 0;
+  let hideTimer = 0;
 
   const seen = () => { try { return sessionStorage.getItem(SEEN) !== null; } catch { return false; } };
   const onScroll = () => { if (window.scrollY > window.innerHeight * 0.8) showTeaser(); };
@@ -97,13 +108,22 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     clearTimeout(timer);
     window.removeEventListener('scroll', onScroll);
   }
+  function hideTeaser() {
+    if (teaser.matches(':hover') || teaser.contains(document.activeElement)) {
+      hideTimer = window.setTimeout(hideTeaser, TEASER_MS);
+      return;
+    }
+    teaser.removeAttribute('data-show');
+  }
   function showTeaser() {
     stopWaiting();
+    hideTimer = window.setTimeout(hideTeaser, TEASER_MS);
     teaser.setAttribute('data-show', '');
     toggle.setAttribute('data-pulse', '');
   }
   function dismissTeaser() {
     stopWaiting();
+    clearTimeout(hideTimer);
     teaser.removeAttribute('data-show');
     try { sessionStorage.setItem(SEEN, '1'); } catch {}
   }
@@ -126,7 +146,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     if (open) dismissTeaser();
     panel.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
-    toggle.textContent = open ? 'Zamknij' : 'Zapytaj';
+    toggle.querySelector('.label')!.textContent = open ? 'Zamknij' : 'Zapytaj';
     if (open) requestAnimationFrame(() => input.focus({ preventScroll: true }));
   }
   toggle.addEventListener('click', () => setOpen(!panel.hasAttribute('data-open')));

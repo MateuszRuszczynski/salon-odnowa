@@ -1,32 +1,47 @@
 ---
+import { Image } from 'astro:assets';
+import map from '../assets/mapa-dojazdu.png';
 import { site } from '../data/site';
 ---
-<section id="kontakt" class="section">
+<section id="kontakt" class="section bg-ink text-white">
   <div class="wrap">
-    <p class="eyebrow">Kontakt</p>
     <h2 class="h2">Umów wizytę</h2>
-    <p class="lead mt-4">Zadzwoń albo napisz do mnie na <a class="text-gold underline underline-offset-4" href={site.facebook} target="_blank" rel="noopener">Facebooku</a> lub <a class="text-gold underline underline-offset-4" href={site.instagram} target="_blank" rel="noopener">Instagramie</a>.</p>
+    <p class="lead mt-4 text-white/70">Zadzwoń albo napisz do mnie na <a class="text-gold-light underline underline-offset-4" href={site.facebook} target="_blank" rel="noopener">Facebooku</a> lub <a class="text-gold-light underline underline-offset-4" href={site.instagram} target="_blank" rel="noopener">Instagramie</a>.</p>
     <a href={site.tel} class="mt-6 inline-block text-[clamp(2.5rem,8vw,4.5rem)] font-medium tracking-[-0.03em] tabular-nums">{site.phone}</a>
 
-    <dl class="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+    <dl class="mt-10 grid gap-8 border-t border-white/15 pt-8 sm:grid-cols-3">
       <div>
-        <dt class="text-muted">Adres</dt>
-        <dd class="mt-1">{site.address}<br /><a class="text-gold underline underline-offset-4" href={site.map} target="_blank" rel="noopener">Wyznacz trasę</a></dd>
+        <dt class="text-white/60">Adres</dt>
+        <dd class="mt-1">{site.address}<br /><a class="text-gold-light underline underline-offset-4" href={site.map} target="_blank" rel="noopener">Wyznacz trasę</a></dd>
       </div>
       <div>
-        <dt class="text-muted">Napisz</dt>
+        <dt class="text-white/60">Napisz</dt>
         <dd class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
       </div>
       <div>
-        <dt class="text-muted">Śledź salon</dt>
+        <dt class="text-white/60">Śledź salon</dt>
         <dd class="mt-1 flex gap-4"><a href={site.facebook} target="_blank" rel="noopener">Facebook</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></dd>
       </div>
     </dl>
+
+    <figure class="mt-10">
+      <a href={site.map} target="_blank" rel="noopener" class="relative block h-56 overflow-hidden rounded-3xl md:h-80" aria-label={`Wyznacz trasę: ${site.address}`}>
+        <Image src={map} alt={`Mapa dojazdu: ${site.address}`} widths={[640, 1120]} sizes="(min-width: 72rem) 70rem, 100vw" class="h-full w-full object-cover" />
+        <span class="absolute top-1/2 left-1/2 size-5 -translate-x-1/2 -translate-y-1/2 rounded-full border-4 border-white bg-ink shadow-lg" aria-hidden="true"></span>
+      </a>
+      <figcaption class="mt-2 text-right text-xs text-white/50">
+        Mapa © <a class="underline" href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      </figcaption>
+    </figure>
   </div>
 </section>
-<footer class="border-t border-line py-8 text-sm text-muted">
+<footer class="border-t border-white/15 bg-ink pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] text-sm text-white/60 md:pb-8">
   <p class="wrap">© {new Date().getFullYear()} Odnowa · Salon urody Pauli Bryndzi</p>
 </footer>
-<a href={site.tel} class="glass fixed inset-x-0 bottom-0 z-30 block border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
-  <span class="btn btn-primary w-full">Zadzwoń: {site.phone}</span>
-</a>
+<div class="glass fixed inset-x-0 bottom-0 z-30 border-t border-line pt-3 pr-20 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-5 md:hidden">
+  <a href={site.tel} class="btn btn-primary w-full px-3!">Zadzwoń: {site.phone}</a>
+</div>
+
+<style>
+  #kontakt :focus-visible, footer :focus-visible { outline-color: var(--color-gold-light); }
+</style>

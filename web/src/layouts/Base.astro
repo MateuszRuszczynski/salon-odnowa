@@ -1,5 +1,7 @@
 ---
+import { getImage } from 'astro:assets';
 import '../styles/global.css';
+import cover from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
 import { site } from '../data/site';
 
 const title = 'Odnowa – salon urody w Pieniężnie';
@@ -15,6 +17,8 @@ const schema = {
   url: 'https://odnowa.pl',
   sameAs: [site.facebook, site.instagram],
 };
+const og = await getImage({ src: cover, width: 1080, height: 567, fit: 'cover', format: 'jpg' });
+const ogImage = new URL(og.src, Astro.site).href;
 ---
 <!doctype html>
 <html lang="pl">
@@ -25,9 +29,20 @@ const schema = {
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content="Odnowa" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={new URL('/', Astro.site).href} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1080" />
+    <meta property="og:image:height" content="567" />
+    <meta property="og:image:alt" content="Stylizacja rzęs wykonana w salonie Odnowa" />
+    <meta name="twitter:card" content="summary_large_image" />
     <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
   </head>
-  <body class="pb-20 md:pb-0">
+  <body>
     <slot />
   </body>
 </html>

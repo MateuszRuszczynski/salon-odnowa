@@ -1,17 +1,17 @@
-import os
-
 from slowapi import Limiter
 from slowapi.util import get_remote_address
+
+from backend.config import settings
 
 limiter = Limiter(key_func=get_remote_address)
 
 
 def per_ip_limit() -> str:
-    return os.getenv("CHAT_RATE_LIMIT", "10/minute")
+    return settings.chat_rate_limit
 
 
 def daily_limit() -> str:
-    return os.getenv("CHAT_DAILY_LIMIT", "500/day")
+    return settings.chat_daily_limit
 
 
 def everyone() -> str:

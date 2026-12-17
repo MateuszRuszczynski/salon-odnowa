@@ -4,6 +4,7 @@ import pytest
 from conftest import FakeGroqApi
 from fastapi.testclient import TestClient
 
+from backend.config import settings
 from backend.errors import RATE_LIMIT_MESSAGE
 
 QUESTION = {"messages": [{"role": "user", "content": "Cześć"}]}
@@ -11,8 +12,8 @@ QUESTION = {"messages": [{"role": "user", "content": "Cześć"}]}
 
 @pytest.fixture(autouse=True)
 def low_limits(monkeypatch: pytest.MonkeyPatch) -> None:
-    monkeypatch.setenv("CHAT_RATE_LIMIT", "3/minute")
-    monkeypatch.setenv("CHAT_DAILY_LIMIT", "5/day")
+    monkeypatch.setattr(settings, "chat_rate_limit", "3/minute")
+    monkeypatch.setattr(settings, "chat_daily_limit", "5/day")
 
 
 def statuses(client: TestClient, count: int) -> list[int]:

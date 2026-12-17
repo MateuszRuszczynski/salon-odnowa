@@ -1,20 +1,18 @@
 import logging
-import os
 from collections.abc import AsyncGenerator
 from contextlib import asynccontextmanager
-from pathlib import Path
 
-from dotenv import load_dotenv
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
+from backend.config import BASE_DIR, settings
 from backend.errors import register_error_handlers
 from backend.limiter import limiter
 from backend.logging_config import setup_logging
 from backend.routers import chat
 
-load_dotenv()
+WEB_DIST = BASE_DIR / "web" / "dist"
 
 setup_logging()
 logger = logging.getLogger(__name__)
@@ -22,7 +20,7 @@ logger = logging.getLogger(__name__)
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
-    if not os.getenv("GROQ_API_KEY"):
+    if not settings.groq_api_key:
         logger.error("GROQ_API_KEY is not set: chat will return 503.")
     yield
 
@@ -33,16 +31,14 @@ app.state.limiter = limiter
 register_error_handlers(app)
 
 
-DEFAULT_ORIGINS = "http://localhost:4321,http://127.0.0.1:8000"
-
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=os.getenv("ALLOWED_ORIGINS", DEFAULT_ORIGINS).split(","),
+    allow_origins=settings.allowed_origins.split(","),
     allow_methods=["POST"],
     allow_headers=["Content-Type"],
 )
 
 app.include_router(chat.router, prefix="/api")
 
-if Path("web/dist/index.html").is_file():
-    app.mount("/", StaticFiles(directory="web/dist", html=True), name="web")
+if (WEB_DIST / "index.html").is_file():
+    app.mount("/", StaticFiles(directory=WEB_DIST, html=True), name="web")

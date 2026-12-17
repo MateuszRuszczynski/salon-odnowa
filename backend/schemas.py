@@ -20,7 +20,7 @@ class ChatRequest(BaseModel):
     messages: list[ChatMessage] = Field(min_length=1, max_length=MAX_MESSAGES)
 
     @model_validator(mode="after")
-    def check_history(self) -> "ChatRequest":
+    def check_history(self) -> ChatRequest:
         if self.messages[-1].role != "user":
             raise ValueError("The last message must come from the user.")
         if any(m.role == "user" and len(m.content) > MAX_USER_CHARS for m in self.messages):

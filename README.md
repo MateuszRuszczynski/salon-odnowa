@@ -17,7 +17,7 @@ Strona salonu urody Odnowa w Pieniężnie z cennikiem, galerią efektów i asyst
 flowchart LR
     B[Przeglądarka] -->|strona statyczna| F[FastAPI]
     B -->|POST /api/chat + historia| F
-    K[(knowledge.md)] --> F
+    K[(knowledge.md, pricing.json, faq.json)] --> F
     F -->|zasady + baza wiedzy + historia| G[Groq API]
 ```
 
@@ -63,9 +63,12 @@ Strona i API: http://127.0.0.1:8000. Katalog `web/dist` nie trafia do repozytori
 | Zmienna | Domyślnie | Znaczenie |
 |---|---|---|
 | `GROQ_API_KEY` | brak | klucz API Groq |
+| `GROQ_MODEL` | `qwen/qwen3.8-27b` | model odpowiadający na czacie |
 | `CHAT_RATE_LIMIT` | `10/minute` | limit zapytań z jednego adresu IP |
 | `CHAT_DAILY_LIMIT` | `500/day` | wspólny limit dla wszystkich |
 | `ALLOWED_ORIGINS` | `http://localhost:4321,http://127.0.0.1:8000` | domeny, które mogą wywoływać API z przeglądarki |
+
+Ustawienia czyta `backend/config.py` (pydantic-settings): ze zmiennych środowiskowych, a potem z pliku `.env`. Tam też można zmienić `GROQ_MAX_TOKENS`, `GROQ_TEMPERATURE`, `GROQ_TIMEOUT_SECONDS` i `GROQ_MAX_RETRIES`.
 
 ## API
 
@@ -112,5 +115,5 @@ Testy nie łączą się z Groq: odpowiedzi modelu udaje `httpx.MockTransport`. T
   ```bash
   uv run uvicorn backend.main:app --forwarded-allow-ips="ADRES_PROXY"
   ```
-- Cennik jest zapisany w dwóch miejscach: `web/src/data/site.ts` i `backend/data/knowledge.md`. Przy zmianie cen trzeba poprawić oba.
+- Cennik i FAQ są w `backend/data/pricing.json` i `faq.json`, wspólnych dla strony i czata. Ceny na kartach zabiegów (`web/src/data/site.ts`, `Hero.astro`) są jeszcze wpisane osobno.
 - Model może się pomylić. Instrukcje ograniczają go do bazy wiedzy, ale tego nie gwarantują.

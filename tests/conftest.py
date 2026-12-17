@@ -10,6 +10,7 @@ from groq import AsyncGroq
 
 os.environ["ALLOWED_ORIGINS"] = "http://localhost:4321"
 
+from backend.config import settings
 from backend.limiter import limiter
 from backend.main import app
 from backend.services import groq_client
@@ -35,7 +36,7 @@ class FakeGroqApi:
                 "id": "test",
                 "object": "chat.completion",
                 "created": 0,
-                "model": groq_client.MODEL,
+                "model": settings.groq_model,
                 "choices": [{"index": 0, "finish_reason": "stop", "message": message}],
             },
         )
@@ -43,8 +44,9 @@ class FakeGroqApi:
 
 @pytest.fixture(autouse=True)
 def isolated_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
-    for name in ("GROQ_API_KEY", "CHAT_RATE_LIMIT", "CHAT_DAILY_LIMIT"):
-        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(settings, "groq_api_key", None)
+    monkeypatch.setattr(settings, "chat_rate_limit", "10/minute")
+    monkeypatch.setattr(settings, "chat_daily_limit", "500/day")
     monkeypatch.setattr(groq_client, "_client", None)
     limiter.reset()
     yield

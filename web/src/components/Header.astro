@@ -46,7 +46,6 @@ import { nav, site } from '../data/site';
     background: rgb(255 255 255 / 0.72); backdrop-filter: blur(20px) saturate(180%);
     border: 1px solid var(--color-line);
   }
-  /* Cień pojawia się po przewinięciu: animujemy tylko opacity */
   .bar::after { box-shadow: 0 10px 30px rgb(27 22 19 / 0.12); opacity: 0; transition: opacity 200ms ease; }
   .site-header[data-scrolled] .bar::after { opacity: 1; }
 
@@ -79,7 +78,6 @@ import { nav, site } from '../data/site';
   .mobile-menu[data-open] { transform: scale(1); opacity: 1; visibility: visible; transition-duration: 220ms; }
   .mobile-menu a { opacity: 0; transform: translateY(-6px); transition: opacity 150ms ease, transform 150ms var(--ease-out); }
   .mobile-menu[data-open] a { opacity: 1; transform: none; transition-duration: 220ms; transition-delay: calc(var(--i) * 30ms); }
-  /* Klawiatura: bez animacji */
   .site-header[data-instant] :is(.mobile-menu, .mobile-menu a, .burger i) { transition: none; }
 
   @media (prefers-reduced-transparency: reduce) {
@@ -99,13 +97,11 @@ import { nav, site } from '../data/site';
   new IntersectionObserver(([e]) => header.toggleAttribute('data-scrolled', !e.isIntersecting))
     .observe(document.getElementById('top-sentinel')!);
 
-  // Podświetlenie idzie za kursorem, a bez niego stoi na bieżącej sekcji
   function moveHighlight() {
     const link = hovered ?? current;
     const visible = highlight.style.opacity === '1';
     highlight.style.opacity = link ? '1' : '0';
     if (!link) return;
-    // Pojawia się od razu w miejscu, przesuwa tylko gdy już było widoczne
     highlight.toggleAttribute('data-instant', !visible);
     const right = desktop.offsetWidth - link.offsetLeft - link.offsetWidth;
     highlight.style.clipPath = `inset(0 ${right}px 0 ${link.offsetLeft}px round 999px)`;
@@ -118,7 +114,6 @@ import { nav, site } from '../data/site';
   });
   desktop.addEventListener('pointerleave', () => { hovered = null; moveHighlight(); });
 
-  // Bieżąca sekcja: ta, która przecina linię w 1/3 wysokości ekranu
   const spy = new IntersectionObserver((entries) => {
     for (const { isIntersecting, target } of entries) {
       if (!isIntersecting) continue;

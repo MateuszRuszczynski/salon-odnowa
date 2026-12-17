@@ -10,7 +10,6 @@ _client: AsyncGroq | None = None
 
 
 def get_client() -> AsyncGroq:
-    """Zwraca singleton klienta Groq. Klucz API pobierany z .env."""
     global _client
     if _client is None:
         api_key = os.getenv("GROQ_API_KEY")
@@ -21,7 +20,6 @@ def get_client() -> AsyncGroq:
 
 
 async def chat_completion(system_prompt: str, user_message: str) -> str:
-    """Wysyła wiadomość do Groq i zwraca odpowiedź modelu."""
     client = get_client()
 
     response = await client.chat.completions.create(

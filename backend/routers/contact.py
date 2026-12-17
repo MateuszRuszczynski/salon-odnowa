@@ -18,14 +18,11 @@ class ContactResponse(BaseModel):
 
 @router.post("/contact", response_model=ContactResponse)
 async def contact(payload: ContactRequest) -> ContactResponse:
-    # Walidacja — imię i wiadomość są wymagane
     if not payload.name.strip():
         return ContactResponse(ok=False, detail="Podaj imię.")
     if not payload.message.strip():
         return ContactResponse(ok=False, detail="Wiadomość nie może być pusta.")
 
-    # TODO: wysyłka e-mail (np. przez smtplib lub zewnętrzne API)
-    # Na razie logujemy do konsoli
     print(
         f"[KONTAKT] Od: {payload.name} | "
         f"Tel: {payload.phone} | "

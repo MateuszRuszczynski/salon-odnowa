@@ -51,7 +51,6 @@
 
   .glass { background: rgb(248 245 239 / 0.72); backdrop-filter: blur(20px) saturate(180%); }
 
-  /* Jednorazowe wejście hero */
   .enter { animation: enter 600ms var(--ease-out) both; animation-delay: var(--delay, 0ms); }
   @keyframes enter { from { opacity: 0; transform: translateY(12px); } }
 }

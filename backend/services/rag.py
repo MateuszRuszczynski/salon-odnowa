@@ -38,13 +38,11 @@ Odpowiadasz w małym okienku czatu, więc pisz krótko i przejrzyście:
 
 
 def load_knowledge() -> str:
-    """Wczytuje bazę wiedzy z pliku Markdown."""
     if not KNOWLEDGE_PATH.exists():
         raise FileNotFoundError(f"Brak pliku bazy wiedzy: {KNOWLEDGE_PATH}")
     return KNOWLEDGE_PATH.read_text(encoding="utf-8")
 
 
 def build_system_prompt() -> str:
-    """Buduje system prompt z aktualną bazą wiedzy."""
     knowledge = load_knowledge()
     return SYSTEM_PROMPT_TEMPLATE.format(knowledge=knowledge)

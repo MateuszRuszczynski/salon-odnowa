@@ -63,7 +63,6 @@ export const categories: { id: string; label: string; items: Item[] }[] = [
   },
 ];
 
-// Opisy zabiegów: z dużym zdjęciem i bez
 export const featured = [
   { name: 'Stylizacja rzęs', text: 'Podkreśl swoje spojrzenie i ciesz się pięknymi rzęsami każdego dnia. Od subtelnych stylizacji 1:1 po efektowne objętości, mega volume, wispy i mokry efekt. Każda stylizacja dobierana jest indywidualnie do urody oraz kształtu oka.', price: 'od 160 zł', image: 'instagram-06-rzesy-8d.jpg', alt: 'Stylizacja rzęs' },
   { name: 'Lifting i laminacja rzęs', text: 'Idealne rozwiązanie dla miłośniczek naturalnego piękna. Zabieg podkreśla, unosi i podkręca naturalne rzęsy, nadając spojrzeniu świeżości.', price: 'od 120 zł', image: 'instagram-07-lifting-rzes-laminacja-brwi-przed-po.jpg', alt: 'Lifting rzęs i laminacja brwi, przed i po' },

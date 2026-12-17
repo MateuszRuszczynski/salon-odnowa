@@ -57,7 +57,6 @@ import { categories, site } from '../data/site';
   const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
   const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
 
-  // Bez JS widać wszystkie kategorie; z JS włączamy zakładki
   list.hidden = false;
   panels.forEach((p) => p.querySelector('.panel-title')!.classList.add('sr-only'));
 

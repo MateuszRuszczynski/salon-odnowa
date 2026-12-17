@@ -50,7 +50,6 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
   .stack { display: grid; gap: 1.5rem; }
   .card { border: 1px solid var(--color-line); transform-origin: top center; }
 
-  /* Stos kart tylko tam, gdzie cała karta mieści się na ekranie */
   @media (min-width: 768px) and (min-height: 46rem) {
     .stack { gap: 6rem; }
     .stack > li { position: sticky; top: calc(5.5rem + var(--i) * 0.75rem); }
@@ -64,7 +63,6 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
   import { inView, scroll } from 'motion';
 
   if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-    // Karta lekko się cofa, gdy nasuwa się na nią następna
     const items = [...document.querySelectorAll<HTMLElement>('#opisy .stack > li')];
     scroll(() => {
       const rects = items.map((li) => li.getBoundingClientRect());
@@ -75,7 +73,6 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
       });
     });
 
-    // Małe kafle wjeżdżają przy pierwszym wejściu w ekran
     document.querySelectorAll<HTMLElement>('#opisy .tile').forEach((el, i) => {
       if (el.getBoundingClientRect().top < window.innerHeight) return;
       el.style.opacity = '0';

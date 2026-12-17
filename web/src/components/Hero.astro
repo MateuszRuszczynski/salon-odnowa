@@ -15,7 +15,6 @@ import { site } from '../data/site';
       <span class="line"><span style="--delay: 170ms">na <em class="text-gold not-italic">piękno.</em></span></span>
     </h1>
 
-    <!-- Kreska z rzęsami, jak w logo: rysuje się po wejściu nagłówka -->
     <svg viewBox="0 0 220 40" class="lash mx-auto mt-3 h-9 w-52 text-gold-light md:mx-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
       <path pathLength="1" style="--delay: 500ms" d="M4 8C60 32 160 32 216 8" />
       {['M42 21l-9 11', 'M68 25l-6 12', 'M96 27l-2 12', 'M124 27l2 12', 'M152 25l6 12', 'M178 21l9 11'].map((d, i) => (
@@ -56,15 +55,12 @@ import { site } from '../data/site';
     .hero { min-height: min(calc(100svh - 4.25rem), 50rem); }
   }
 
-  /* Łuk: klasyczne lustro w salonie */
   .arch { border-radius: 999px 999px 2rem 2rem; }
   .photo { aspect-ratio: 4 / 5; }
   @media (min-width: 768px) {
-    /* całe zdjęcie mieści się na pierwszym ekranie */
     .portrait { max-width: min(30rem, calc((100svh - 10rem) * 0.8)); min-width: 18rem; }
   }
 
-  /* Wiersze nagłówka wysuwają się spod maski */
   .line { display: block; overflow: hidden; padding-block: 0.06em 0.14em; margin-block: -0.06em -0.14em; }
   .line > span { display: block; animation: rise 700ms var(--ease-out) var(--delay) both; }
   @keyframes rise { from { transform: translateY(110%); } }
@@ -79,7 +75,6 @@ import { site } from '../data/site';
   @keyframes fade-in { from { opacity: 0; } }
   @keyframes settle { from { transform: scale(1.08); } }
   @keyframes halo { from { opacity: 0; transform: scale(0.96); } }
-  /* osobna właściwość translate, żeby nie nadpisać wyśrodkowania */
   @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } }
 
   @media (prefers-reduced-motion: reduce) {

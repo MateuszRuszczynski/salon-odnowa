@@ -1,5 +1,4 @@
 repos:
-  # ── Podstawowe hooki ──
   - repo: https://github.com/pre-commit/pre-commit-hooks
     rev: v5.0.0
     hooks:
@@ -15,7 +14,6 @@ repos:
       - id: mixed-line-ending
         args: ["--fix=lf"]
 
-  # ── Ruff – linter i formatter ──
   - repo: https://github.com/astral-sh/ruff-pre-commit
     rev: v0.9.10
     hooks:
@@ -23,7 +21,6 @@ repos:
         args: ["--fix"]
       - id: ruff-format
 
-  # ── Mypy – type checking ──
   - repo: https://github.com/pre-commit/mirrors-mypy
     rev: v1.16.0
     hooks:

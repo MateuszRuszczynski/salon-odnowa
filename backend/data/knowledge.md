@@ -72,7 +72,7 @@ Zamówienie telefonicznie lub przez media społecznościowe.
 - Śpij na plecach lub boku — unikaj spania twarzą w poduszkę.
 - Do demakijażu używaj płynu micelarnego bez oleju lub produktów oil-free.
 - Nie stosuj tłustych kremów ani olejków wokół oczu.
-- Regularnie czesze rzęsy miękką szczoteczką (rano i wieczór).
+- Regularnie czesz rzęsy miękką szczoteczką (rano i wieczór).
 - Unikaj wodoodpornego tuszu do rzęs — utrudnia demakijaż i osłabia klej.
 - Uzupełnienie (infill) zalecane co 3–4 tygodnie.
 
@@ -85,7 +85,7 @@ Zamówienie telefonicznie lub przez media społecznościowe.
 ## Pielęgnacja po laminacji brwi
 
 - Przez 24 godziny unikaj wody i kosmetyków na brwiach.
-- Nie czesze brwi pod włos przez pierwsze 24 godziny.
+- Nie czesz brwi pod włos przez pierwsze 24 godziny.
 - Efekt utrzymuje się 4–6 tygodni.
 
 ## Często zadawane pytania

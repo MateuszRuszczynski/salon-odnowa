@@ -24,10 +24,10 @@ async def contact(payload: ContactRequest) -> ContactResponse:
         return ContactResponse(ok=False, detail="Wiadomość nie może być pusta.")
 
     print(
-        f"[KONTAKT] Od: {payload.name} | "
-        f"Tel: {payload.phone} | "
+        f"[CONTACT] From: {payload.name} | "
+        f"Phone: {payload.phone} | "
         f"Email: {payload.email} | "
-        f"Wiad: {payload.message}"
+        f"Message: {payload.message}"
     )
 
     return ContactResponse(ok=True, detail="Wiadomość odebrana.")

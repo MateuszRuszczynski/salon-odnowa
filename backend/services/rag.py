@@ -39,7 +39,7 @@ Odpowiadasz w małym okienku czatu, więc pisz krótko i przejrzyście:
 
 def load_knowledge() -> str:
     if not KNOWLEDGE_PATH.exists():
-        raise FileNotFoundError(f"Brak pliku bazy wiedzy: {KNOWLEDGE_PATH}")
+        raise FileNotFoundError(f"Knowledge base file not found: {KNOWLEDGE_PATH}")
     return KNOWLEDGE_PATH.read_text(encoding="utf-8")
 
 

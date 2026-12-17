@@ -8,3 +8,4 @@ dist/
 .uv/
 decisions.md
 docs
+.DS_Store

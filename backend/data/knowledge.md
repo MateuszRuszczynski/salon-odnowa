@@ -23,38 +23,7 @@ precyzję, jakość i podkreślanie naturalnego piękna.
 
 ## Zabiegi i cennik
 
-### Rzęsy i brwi
-
-- Stylizacja rzęs (1:1, objętość, mega volume, wispy, mokry efekt, 8D): 160 zł
-- Lifting rzęs: 120 zł
-- Henna rzęs: 30 zł
-- Laminacja brwi z botoksem i farbką: 120 zł
-- Henna brwi z regulacją: 40 zł
-- Henna pudrowa: 60 zł
-- Depilacja wąsika, brwi lub uszu: 30 zł za każde
-
-### Zabiegi na twarz
-
-- Oczyszczanie wodorowe: 150–200 zł
-- Peeling kawitacyjny: 100–150 zł
-- Fala radiowa bezigłowa: 150 zł
-- Mikrodermabrazja: 200 zł
-- Mezoterapia mikroigłowa: 300 zł
-- Mezoterapia bezigłowa: 250 zł
-- Mezoterapia igłowa: wycena indywidualna
-- Zabieg bankietowy: 200 zł
-- Peeling chemiczny Peel Mission: 200–250 zł
-- Terapia światłem LED: wycena indywidualna
-
-### Dłonie, stopy i ciało
-
-- Manicure żelowy: 90 zł
-- Hybryda: 80 zł
-- Pedicure z opracowaniem stóp: 80 zł
-- Parafina na dłonie: 50 zł
-- Mezoterapia mikroigłowa dłoni: 150 zł
-- Mezoterapia mikroigłowa skóry głowy: 200 zł
-- Presoterapia (drenaż limfatyczny): 50–100 zł
+{pricing}
 
 ## Vouchery podarunkowe
 
@@ -86,22 +55,12 @@ Zamówienie telefonicznie lub przez media społecznościowe.
 
 ## Często zadawane pytania
 
+{faq}
+
 **Czy potrzebuję konsultacji przed zabiegiem?**
 Tak, przed każdym zabiegiem robię krótką konsultację. Dobieram metodę i preparaty
 do Twojego typu skóry i urody. W razie wątpliwości wykonuję test alergiczny.
-
-**Czy zabiegi są bezpieczne dla wrażliwej skóry?**
-Tak. Preparaty dobieram indywidualnie. W przypadku skóry wrażliwej,
-z rumieniem lub zaburzoną barierą hydrolipidową stosuję łagodne protokoły.
-
-**Jak długo trzyma się stylizacja rzęs?**
-Przy odpowiedniej pielęgnacji 3–4 tygodnie. Po tym czasie zalecane jest uzupełnienie.
-
-**Jak umówić wizytę? Czy mogę przez internet?**
-Zadzwoń pod 789 324 044 albo napisz do mnie na Facebooku lub Instagramie.
-
-**Czy są dostępne vouchery na prezent?**
-Tak, vouchery na dowolną kwotę lub wybrany zabieg. Do odbioru w salonie.
+Przy skórze wrażliwej, z rumieniem lub zaburzoną barierą hydrolipidową stosuję łagodne protokoły.
 
 **Gdzie jest salon?**
 ul. Dworcowa 17b, Pieniężno.

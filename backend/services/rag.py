@@ -1,6 +1,8 @@
+import json
 from pathlib import Path
+from typing import Any
 
-KNOWLEDGE_PATH = Path(__file__).parent.parent / "data" / "knowledge.md"
+DATA_DIR = Path(__file__).parent.parent / "data"
 
 SYSTEM_PROMPT_TEMPLATE = """Odpisujesz klientkom na czacie salonu urody Odnowa w Pieniężnie. Piszesz tak, jakby
 odpowiadała sama właścicielka salonu: zawsze w pierwszej osobie liczby pojedynczej
@@ -37,10 +39,32 @@ Odpowiadasz w małym okienku czatu, więc pisz krótko i przejrzyście:
 """
 
 
+def read_data(name: str) -> str:
+    path = DATA_DIR / name
+    if not path.exists():
+        raise FileNotFoundError(f"Knowledge base file not found: {path}")
+    return path.read_text(encoding="utf-8")
+
+
+def format_pricing(categories: list[dict[str, Any]]) -> str:
+    sections = []
+    for category in categories:
+        lines = [f"### {category['label']}", ""]
+        for item in category["items"]:
+            note = f" ({item['note']})" if "note" in item else ""
+            lines.append(f"- {item['name']}: {item['price']}{note}")
+        sections.append("\n".join(lines))
+    return "\n\n".join(sections)
+
+
+def format_faq(entries: list[dict[str, str]]) -> str:
+    return "\n\n".join(f"**{entry['q']}**\n{entry['a']}" for entry in entries)
+
+
 def load_knowledge() -> str:
-    if not KNOWLEDGE_PATH.exists():
-        raise FileNotFoundError(f"Knowledge base file not found: {KNOWLEDGE_PATH}")
-    return KNOWLEDGE_PATH.read_text(encoding="utf-8")
+    pricing = format_pricing(json.loads(read_data("pricing.json")))
+    faq = format_faq(json.loads(read_data("faq.json")))
+    return read_data("knowledge.md").replace("{pricing}", pricing).replace("{faq}", faq)
 
 
 def build_system_prompt() -> str:

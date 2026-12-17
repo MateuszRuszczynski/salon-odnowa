@@ -1,7 +1,7 @@
 [project]
 name = "odnowa"
 version = "0.1.0"
-description = "Add your description here"
+description = "Strona salonu urody Odnowa z czatem AI"
 readme = "README.md"
 authors = [
     { name = "Mateusz Ruszczyński", email = "mateusz.ruszczynski@gmail.com" }

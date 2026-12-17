@@ -1,29 +1,36 @@
+import logging
 import os
+from collections.abc import AsyncGenerator
+from contextlib import asynccontextmanager
 from pathlib import Path
 
 from dotenv import load_dotenv
-from fastapi import FastAPI, Request
+from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
-from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
-from slowapi.errors import RateLimitExceeded
 
+from backend.errors import register_error_handlers
 from backend.limiter import limiter
+from backend.logging_config import setup_logging
 from backend.routers import chat, contact
 
 load_dotenv()
 
-app = FastAPI(title="Odnowa API")
+setup_logging()
+logger = logging.getLogger(__name__)
+
+
+@asynccontextmanager
+async def lifespan(_: FastAPI) -> AsyncGenerator[None]:
+    if not os.getenv("GROQ_API_KEY"):
+        logger.error("GROQ_API_KEY is not set: chat will return 503.")
+    yield
+
+
+app = FastAPI(title="Odnowa API", lifespan=lifespan)
 
 app.state.limiter = limiter
-
-
-@app.exception_handler(RateLimitExceeded)
-async def rate_limit_exceeded(request: Request, exc: RateLimitExceeded) -> JSONResponse:
-    return JSONResponse(
-        status_code=429,
-        content={"detail": "Za dużo zapytań. Spróbuj za chwilę lub zadzwoń: 789 324 044."},
-    )
+register_error_handlers(app)
 
 
 DEFAULT_ORIGINS = "http://localhost:4321,http://127.0.0.1:8000"

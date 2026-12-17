@@ -1,5 +1,10 @@
 ---
-import { faq } from '../data/site';
+import { faq, site } from '../data/site';
+
+// Nazwy portali i numer telefonu w odpowiedziach zamieniamy w odnośniki
+const href = (part: string) =>
+  part.startsWith('Facebook') ? site.facebook : part.startsWith('Instagram') ? site.instagram : part === site.phone ? site.tel : null;
+const parts = (text: string) => text.split(/(Facebook\w*|Instagram\w*|789 324 044)/);
 ---
 <section id="faq" class="section bg-white">
   <div class="wrap max-w-3xl!">
@@ -10,7 +15,11 @@ import { faq } from '../data/site';
           <summary class="flex cursor-pointer list-none items-center justify-between gap-4 py-5 text-lg font-medium">
             {f.q}<span class="plus text-2xl font-light text-gold" aria-hidden="true">+</span>
           </summary>
-          <p class="pb-5 leading-relaxed text-muted">{f.a}</p>
+          <p class="pb-5 leading-relaxed text-muted">
+            {parts(f.a).map((part) => href(part)
+              ? <a class="text-gold underline underline-offset-4" href={href(part)!} target={part.startsWith('7') ? undefined : '_blank'} rel="noopener">{part}</a>
+              : part)}
+          </p>
         </details>
       ))}
     </div>

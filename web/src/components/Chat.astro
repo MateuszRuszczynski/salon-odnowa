@@ -1,16 +1,27 @@
-<div class="chat fixed right-4 bottom-24 z-40 md:right-6 md:bottom-6">
+---
+import { site } from '../data/site';
+const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabiegu?', 'Jak się umówić?'];
+---
+<div data-facebook={site.facebook} data-instagram={site.instagram} class="chat fixed right-4 bottom-24 z-40 md:right-6 md:bottom-6">
   <div id="chat-panel" class="panel" role="dialog" aria-label="Asystentka Odnowa">
     <div class="bg-ink px-5 py-4 text-white">
       <p class="font-serif text-lg">Asystentka Odnowa</p>
       <p class="text-sm text-white/70">Zabiegi, ceny i pielęgnacja</p>
     </div>
     <div class="log" role="log" aria-live="polite">
-      <p class="msg bot">Cześć! Zapytaj mnie o zabiegi, ceny lub pielęgnację rzęs.</p>
+      <div class="msg bot">Cześć! Zapytaj mnie o zabiegi, ceny lub pielęgnację rzęs.</div>
+      <div class="chips">
+        {questions.map((q) => <button type="button" class="chip">{q}</button>)}
+      </div>
     </div>
     <form class="flex gap-2 border-t border-line p-2" autocomplete="off">
       <input class="min-w-0 flex-1 rounded-full bg-cream px-4 py-2 text-base" placeholder="Napisz wiadomość…" aria-label="Wiadomość" maxlength="1000" required />
       <button type="submit" class="btn btn-primary btn-sm">Wyślij</button>
     </form>
+  </div>
+  <div class="teaser">
+    <button type="button" class="teaser-open">Masz pytanie o zabiegi lub ceny? Chętnie pomogę ✨</button>
+    <button type="button" class="teaser-close" aria-label="Zamknij podpowiedź">×</button>
   </div>
   <button type="button" class="toggle btn btn-primary shadow-lg" aria-expanded="false" aria-controls="chat-panel">Zapytaj</button>
 </div>
@@ -19,7 +30,7 @@
   .chat { display: flex; flex-direction: column; align-items: flex-end; }
   .panel {
     position: absolute; right: 0; bottom: calc(100% + 0.75rem);
-    width: min(22rem, calc(100vw - 2rem)); height: min(28rem, 62vh);
+    width: min(24rem, calc(100vw - 2rem)); height: min(32rem, 66vh);
     display: flex; flex-direction: column; overflow: hidden;
     background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem;
     box-shadow: 0 20px 60px rgb(27 22 19 / 0.18);
@@ -27,11 +38,44 @@
     transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 180ms;
   }
   .panel[data-open] { transform: scale(1); opacity: 1; visibility: visible; transition-duration: 240ms; }
+  .teaser {
+    position: absolute; right: 0; bottom: calc(100% + 0.75rem); width: 16rem;
+    display: flex; align-items: flex-start; background: #fff; border: 1px solid var(--color-line);
+    border-radius: 1.25rem 1.25rem 0.375rem 1.25rem; box-shadow: 0 12px 36px rgb(27 22 19 / 0.14);
+    transform-origin: bottom right; transform: translateY(8px) scale(0.96); opacity: 0; visibility: hidden;
+    transition: transform 200ms var(--ease-out), opacity 200ms var(--ease-out), visibility 200ms;
+  }
+  .teaser[data-show] { transform: none; opacity: 1; visibility: visible; transition-duration: 300ms; }
+  .teaser-open { flex: 1; padding: 0.875rem 0 0.875rem 1rem; text-align: left; font-size: 0.9375rem; line-height: 1.45; }
+  .teaser-close { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; color: var(--color-muted); }
+  /* Jedna złota fala, gdy pojawia się zaczepka */
+  .toggle[data-pulse] { animation: pulse 1200ms var(--ease-out) 1; }
+  @keyframes pulse {
+    from { box-shadow: 0 0 0 0 rgb(212 185 122 / 0.9); }
+    to { box-shadow: 0 0 0 14px rgb(212 185 122 / 0); }
+  }
+  @media (prefers-reduced-motion: reduce) { .toggle[data-pulse] { animation: none; } }
+  .chips { display: flex; flex-direction: column; align-items: flex-start; gap: 0.375rem; flex-shrink: 0; }
+  .chip {
+    border: 1px solid var(--color-gold-light); border-radius: 999px; padding: 0.5rem 0.875rem;
+    text-align: left; font-size: 0.875rem; min-height: 2.5rem;
+    transition: transform 140ms var(--ease-out), background-color 160ms ease;
+  }
+  .chip:active { transform: scale(0.97); }
+  @media (hover: hover) and (pointer: fine) { .chip:hover { background: var(--color-tint); } }
   .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
   /* :global, bo dymki tworzy skrypt */
-  .log :global(.msg) { max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log :global(.msg) { max-width: 88%; flex-shrink: 0; padding: 0.625rem 0.875rem; border-radius: 1rem; font-size: 0.9375rem; line-height: 1.5; overflow-wrap: anywhere; }
   .log :global(.bot) { align-self: flex-start; background: var(--color-tint); }
-  .log :global(.user) { align-self: flex-end; background: var(--color-ink); color: #fff; }
+  .log :global(.user) { align-self: flex-end; background: var(--color-ink); color: #fff; white-space: pre-wrap; }
+  .log :global(.msg > * + *) { margin-top: 0.5rem; }
+  .log :global(ul), .log :global(ol) { padding-left: 1.125rem; }
+  .log :global(ul) { list-style: disc; }
+  .log :global(ol) { list-style: decimal; }
+  .log :global(li + li) { margin-top: 0.25rem; }
+  .log :global(li::marker) { color: var(--color-gold); }
+  .log :global(strong) { font-weight: 600; }
+  .log :global(a) { color: var(--color-gold); font-weight: 500; text-decoration: underline; white-space: nowrap; }
 </style>
 
 <script>
@@ -43,7 +87,46 @@
   const input = form.querySelector('input')!;
   const send = form.querySelector('button')!;
 
+  const teaser = root.querySelector<HTMLElement>('.teaser')!;
+  const chips = log.querySelector<HTMLElement>('.chips')!;
+  const SEEN = 'odnowa-zaczepka';
+  let timer = 0;
+
+  // localStorage bywa zablokowany (tryb prywatny), wtedy po prostu nie pamiętamy
+  const seen = () => { try { return localStorage.getItem(SEEN) !== null; } catch { return false; } };
+  const onScroll = () => { if (window.scrollY > window.innerHeight * 0.8) showTeaser(); };
+  function stopWaiting() {
+    clearTimeout(timer);
+    window.removeEventListener('scroll', onScroll);
+  }
+  function showTeaser() {
+    stopWaiting();
+    teaser.setAttribute('data-show', '');
+    toggle.setAttribute('data-pulse', '');
+  }
+  function dismissTeaser() {
+    stopWaiting();
+    teaser.removeAttribute('data-show');
+    try { localStorage.setItem(SEEN, '1'); } catch {}
+  }
+  if (!seen()) {
+    timer = window.setTimeout(showTeaser, 8000);
+    window.addEventListener('scroll', onScroll, { passive: true });
+  }
+  teaser.querySelector('.teaser-open')!.addEventListener('click', () => setOpen(true));
+  teaser.querySelector('.teaser-close')!.addEventListener('click', () => { dismissTeaser(); toggle.focus(); });
+
+  chips.addEventListener('click', (e) => {
+    const chip = (e.target as Element).closest('.chip');
+    if (!chip) return;
+    input.value = chip.textContent!.trim();
+    form.requestSubmit();
+    // Po kliknięciu myszą lub palcem nie wywołujemy klawiatury telefonu
+    if ((e as MouseEvent).detail === 0) input.focus();
+  });
+
   function setOpen(open: boolean) {
+    if (open) dismissTeaser();
     panel.toggleAttribute('data-open', open);
     toggle.setAttribute('aria-expanded', String(open));
     toggle.textContent = open ? 'Zamknij' : 'Zapytaj';
@@ -55,7 +138,7 @@
   });
 
   function add(text: string, role: 'bot' | 'user') {
-    const p = document.createElement('p');
+    const p = document.createElement('div');
     p.className = `msg ${role}`;
     p.textContent = text;
     log.append(p);
@@ -63,11 +146,63 @@
     return p;
   }
 
+  // Prosty Markdown z odpowiedzi modelu. Budujemy węzły DOM, bez innerHTML.
+  function inline(el: HTMLElement, text: string) {
+    // Gdyby model mimo wszystko wkleił adres, zostawiamy samą nazwę portalu
+    text = text
+      .replace(/\s*\(?@?odnowa_salonurody_\)?/gi, '')
+      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
+      .replace(/https?:\/\/(?:www\.)?(facebook|instagram)\.com\S*?(?=[).,;]?(?:\s|$))/gi, (_, n) => (n.toLowerCase() === 'facebook' ? 'Facebook' : 'Instagram'));
+    text.split(/(\*\*[^*]+\*\*|789 ?324 ?044|Facebook[a-z]*|Instagram[a-z]*)/).forEach((part) => {
+      if (part.startsWith('**')) {
+        const strong = document.createElement('strong');
+        inline(strong, part.slice(2, -2));
+        el.append(strong);
+      } else if (/^(Facebook|Instagram)/.test(part)) {
+        const link = document.createElement('a');
+        link.href = root.dataset[part.startsWith('F') ? 'facebook' : 'instagram']!;
+        link.target = '_blank';
+        link.rel = 'noopener';
+        link.textContent = part;
+        el.append(link);
+      } else if (/^789 ?324 ?044$/.test(part)) {
+        const link = document.createElement('a');
+        link.href = 'tel:+48789324044';
+        link.textContent = part;
+        el.append(link);
+      } else {
+        el.append(part.replace(/\*([^*\s][^*]*)\*/g, '$1'));
+      }
+    });
+  }
+
+  function format(el: HTMLElement, text: string) {
+    el.replaceChildren();
+    let list: HTMLElement | null = null;
+    for (const line of text.split('\n').map((l) => l.trim())) {
+      const item = line.match(/^(?:([-*•])|\d+[.)])\s+(.*)/);
+      if (item) {
+        const tag = item[1] ? 'UL' : 'OL';
+        if (list?.tagName !== tag) el.append((list = document.createElement(tag)));
+        const li = document.createElement('li');
+        inline(li, item[2]);
+        list.append(li);
+      } else if (line && !/^[-*_]{3,}$/.test(line)) {
+        list = null;
+        const p = document.createElement('p');
+        const heading = line.match(/^#+\s*(.*)/);
+        inline(p, heading ? `**${heading[1].replaceAll('**', '')}**` : line);
+        el.append(p);
+      }
+    }
+  }
+
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     const message = input.value.trim();
     if (!message || send.disabled) return;
     input.value = '';
+    chips.remove();
     send.disabled = true;
     add(message, 'user');
     const pending = add('Piszę…', 'bot');
@@ -78,12 +213,13 @@
         body: JSON.stringify({ message }),
       });
       if (!res.ok) throw new Error(String(res.status));
-      pending.textContent = (await res.json()).reply;
+      format(pending, (await res.json()).reply);
     } catch {
       pending.textContent = 'Nie udało się odpowiedzieć. Zadzwoń: 789 324 044.';
     } finally {
       send.disabled = false;
-      log.scrollTop = log.scrollHeight;
+      // Długa odpowiedź: pokazujemy jej początek, nie koniec
+      log.scrollTop = Math.min(log.scrollHeight - log.clientHeight, pending.offsetTop - log.offsetTop - 12);
     }
   });
 </script>

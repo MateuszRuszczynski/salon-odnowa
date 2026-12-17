@@ -1,25 +1,24 @@
 # Baza wiedzy – Salon Odnowa
 
-Salon urody Odnowa, właścicielka Paula Bryndzia, Pieniężno.
+Salon urody Odnowa, Pieniężno. Informacje spisane w pierwszej osobie.
 
 ## Dane kontaktowe
 
 - Telefon: 789 324 044
 - E-mail: p.bryndzia@gmail.com
 - Adres: ul. Dworcowa 17b, Pieniężno
-- Facebook: https://www.facebook.com/profile.php?id=100093528960592
-- Instagram: https://www.instagram.com/odnowa_salonurody_/
-- Wizyty umawiamy wyłącznie telefonicznie. Brak kalendarza online.
+- Facebook i Instagram: profile salonu (czat sam dodaje odnośniki)
+- Wizyty umawiam telefonicznie albo przez wiadomość na Facebooku lub Instagramie.
 
 ## Godziny otwarcia
 
-Do potwierdzenia przez Paulę — uzupełnić przed publikacją strony.
+Brak informacji o godzinach otwarcia. Przy takim pytaniu poproś o telefon.
 
 ## O salonie
 
-Salon Odnowa to miejsce, w którym piękno spotyka się z troską, profesjonalizmem
-i indywidualnym podejściem do każdej kobiety. Paula specjalizuje się w stylizacji
-rzęs i brwi oraz zabiegach pielęgnacyjnych twarzy. Stawia na bezpieczeństwo,
+Odnowa to miejsce, w którym piękno spotyka się z troską, profesjonalizmem
+i indywidualnym podejściem do każdej kobiety. Specjalizuję się w stylizacji
+rzęs i brwi oraz zabiegach pielęgnacyjnych twarzy. Stawiam na bezpieczeństwo,
 precyzję, jakość i podkreślanie naturalnego piękna.
 
 ## Zabiegi i cennik
@@ -91,19 +90,18 @@ Zamówienie telefonicznie lub przez media społecznościowe.
 ## Często zadawane pytania
 
 **Czy potrzebuję konsultacji przed zabiegiem?**
-Tak, każdy zabieg poprzedza krótka konsultacja. Paula dobiera metodę i preparaty
-do Twojego typu skóry i urody. W razie wątpliwości wykonuje test alergiczny.
+Tak, przed każdym zabiegiem robię krótką konsultację. Dobieram metodę i preparaty
+do Twojego typu skóry i urody. W razie wątpliwości wykonuję test alergiczny.
 
 **Czy zabiegi są bezpieczne dla wrażliwej skóry?**
-Tak. Paula dobiera preparaty indywidualnie. W przypadku skóry wrażliwej,
-z rumieniem lub zaburzoną barierą hydrolipidową stosuje łagodne protokoły.
+Tak. Preparaty dobieram indywidualnie. W przypadku skóry wrażliwej,
+z rumieniem lub zaburzoną barierą hydrolipidową stosuję łagodne protokoły.
 
 **Jak długo trzyma się stylizacja rzęs?**
 Przy odpowiedniej pielęgnacji 3–4 tygodnie. Po tym czasie zalecane jest uzupełnienie.
 
-**Czy mogę umówić wizytę przez internet?**
-Wizyty umawiamy wyłącznie telefonicznie pod numerem 789 324 044. Możesz też
-napisać na Facebooku lub Instagramie.
+**Jak umówić wizytę? Czy mogę przez internet?**
+Zadzwoń pod 789 324 044 albo napisz do mnie na Facebooku lub Instagramie.
 
 **Czy są dostępne vouchery na prezent?**
 Tak, vouchery na dowolną kwotę lub wybrany zabieg. Do odbioru w salonie.

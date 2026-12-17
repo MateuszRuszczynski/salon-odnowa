@@ -48,7 +48,6 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   .teaser[data-show] { transform: none; opacity: 1; visibility: visible; transition-duration: 300ms; }
   .teaser-open { flex: 1; padding: 0.875rem 0 0.875rem 1rem; text-align: left; font-size: 0.9375rem; line-height: 1.45; }
   .teaser-close { min-width: 2.75rem; min-height: 2.75rem; font-size: 1.25rem; color: var(--color-muted); }
-  /* Jedna złota fala, gdy pojawia się zaczepka */
   .toggle[data-pulse] { animation: pulse 1200ms var(--ease-out) 1; }
   @keyframes pulse {
     from { box-shadow: 0 0 0 0 rgb(212 185 122 / 0.9); }
@@ -64,7 +63,6 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   .chip:active { transform: scale(0.97); }
   @media (hover: hover) and (pointer: fine) { .chip:hover { background: var(--color-tint); } }
   .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
-  /* :global, bo dymki tworzy skrypt */
   .log :global(.msg) { max-width: 88%; flex-shrink: 0; padding: 0.625rem 0.875rem; border-radius: 1rem; font-size: 0.9375rem; line-height: 1.5; overflow-wrap: anywhere; }
   .log :global(.bot) { align-self: flex-start; background: var(--color-tint); }
   .log :global(.user) { align-self: flex-end; background: var(--color-ink); color: #fff; white-space: pre-wrap; }
@@ -92,7 +90,6 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
   const SEEN = 'odnowa-zaczepka';
   let timer = 0;
 
-  // localStorage bywa zablokowany (tryb prywatny), wtedy po prostu nie pamiętamy
   const seen = () => { try { return localStorage.getItem(SEEN) !== null; } catch { return false; } };
   const onScroll = () => { if (window.scrollY > window.innerHeight * 0.8) showTeaser(); };
   function stopWaiting() {
@@ -121,7 +118,6 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     if (!chip) return;
     input.value = chip.textContent!.trim();
     form.requestSubmit();
-    // Po kliknięciu myszą lub palcem nie wywołujemy klawiatury telefonu
     if ((e as MouseEvent).detail === 0) input.focus();
   });
 
@@ -146,9 +142,7 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     return p;
   }
 
-  // Prosty Markdown z odpowiedzi modelu. Budujemy węzły DOM, bez innerHTML.
   function inline(el: HTMLElement, text: string) {
-    // Gdyby model mimo wszystko wkleił adres, zostawiamy samą nazwę portalu
     text = text
       .replace(/\s*\(?@?odnowa_salonurody_\)?/gi, '')
       .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
@@ -212,13 +206,16 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ message }),
       });
+      if (res.status === 429) {
+        format(pending, 'Za dużo pytań naraz. Spróbuj za chwilę albo zadzwoń: 789 324 044.');
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       format(pending, (await res.json()).reply);
     } catch {
       pending.textContent = 'Nie udało się odpowiedzieć. Zadzwoń: 789 324 044.';
     } finally {
       send.disabled = false;
-      // Długa odpowiedź: pokazujemy jej początek, nie koniec
       log.scrollTop = Math.min(log.scrollHeight - log.clientHeight, pending.offsetTop - log.offsetTop - 12);
     }
   });

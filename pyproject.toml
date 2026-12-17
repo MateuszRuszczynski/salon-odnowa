@@ -12,6 +12,7 @@ dependencies = [
     "groq>=1.7.0",
     "pydantic[email]>=2.14.4",
     "python-dotenv>=1.2.4",
+    "slowapi>=0.1.10",
     "uvicorn[standard]>=0.58.0",
 ]
 
@@ -35,14 +36,14 @@ line-length = 100
 
 [tool.ruff.lint]
 select = [
-    "E",   # pycodestyle errors
-    "W",   # pycodestyle warnings
-    "F",   # pyflakes
-    "I",   # isort
-    "B",   # flake8-bugbear
-    "UP",  # pyupgrade
+    "E",
+    "W",
+    "F",
+    "I",
+    "B",
+    "UP",
 ]
-ignore = ["E501"]  # line too long — ruff-format ogarnia
+ignore = ["E501"]
 
 [tool.ruff.lint.isort]
 known-first-party = ["backend"]

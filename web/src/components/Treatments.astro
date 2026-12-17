@@ -7,7 +7,6 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
 ---
 <section id="opisy" class="section">
   <div class="wrap">
-    <p class="eyebrow">Oferta</p>
     <h2 class="h2">Zabiegi</h2>
     <p class="lead mt-4 max-w-xl">Każdy zabieg dobieram indywidualnie – do Twojej urody, potrzeb i oczekiwań.</p>
 
@@ -15,17 +14,14 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
       {featured.map((t, i) => (
         <li style={`--i: ${i}`}>
           <article class={`card grid overflow-hidden rounded-[2rem] md:grid-cols-2 ${i % 2 ? 'bg-ink text-white' : 'bg-white'}`}>
-            <div class={`aspect-square overflow-hidden ${i % 2 ? 'md:order-last' : ''}`}>
+            <div class={`aspect-[4/3] overflow-hidden md:aspect-square ${i % 2 ? 'md:order-last' : ''}`}>
               <Image src={images[`../assets/${t.image}`]} alt={t.alt} widths={[480, 800, 1104]} sizes="(min-width: 768px) 36rem, 100vw" class="h-full w-full object-cover" />
             </div>
-            <div class="flex flex-col justify-center p-7 md:p-12">
-              <span class={`font-serif text-5xl ${i % 2 ? 'text-gold-light' : 'text-gold'}`} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
-              <h3 class="mt-4 text-2xl font-medium text-balance md:text-4xl md:leading-tight">{t.name}</h3>
-              <p class={`mt-4 text-lg leading-relaxed ${i % 2 ? 'text-white/75' : 'text-muted'}`}>{t.text}</p>
-              <div class={`mt-8 flex flex-wrap items-center justify-between gap-4 border-t pt-6 ${i % 2 ? 'border-white/15' : 'border-line'}`}>
-                <p class={`text-2xl font-medium tabular-nums ${i % 2 ? 'text-gold-light' : 'text-gold'}`}>{t.price}</p>
-                <a href={site.tel} class={`btn ${i % 2 ? 'btn-secondary text-ink' : 'btn-primary'}`} aria-label={`Umów wizytę: ${t.name}`}>Umów wizytę</a>
-              </div>
+            <div class="flex flex-col justify-center p-6 md:p-12">
+              <span class={`font-serif text-4xl md:text-5xl ${i % 2 ? 'text-gold-light' : 'text-gold'}`} aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <h3 class="mt-2 text-2xl md:mt-4 font-medium text-balance md:text-4xl md:leading-tight">{t.name}</h3>
+              <p class={`mt-3 leading-relaxed md:mt-4 md:text-lg ${i % 2 ? 'text-white/75' : 'text-muted'}`}>{t.text}</p>
+              <p class={`mt-5 border-t pt-4 text-2xl font-medium tabular-nums md:mt-8 md:pt-6 ${i % 2 ? 'border-white/15 text-gold-light' : 'border-line text-gold'}`}>{t.price}</p>
             </div>
           </article>
         </li>
@@ -33,16 +29,19 @@ const images = import.meta.glob<ImageMetadata>('../assets/*.jpg', { eager: true,
     </ol>
 
     <ul class="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-      {treatments.map((t, i) => (
-        <li class={`tile flex flex-col rounded-3xl p-7 ${i === 0 ? 'bg-tint sm:col-span-2' : 'bg-white'}`}>
+      {treatments.map((t) => (
+        <li class="tile flex flex-col rounded-3xl bg-white p-6 md:p-7">
           <h3 class="text-xl font-medium text-balance">{t.name}</h3>
-          <p class="mt-3 mb-6 text-muted">{t.text}</p>
+          <p class="mt-2 mb-4 text-muted md:mt-3 md:mb-6">{t.text}</p>
           <p class="mt-auto font-medium text-gold tabular-nums">{t.price}</p>
         </li>
       ))}
+      <li class="tile flex flex-col rounded-3xl bg-tint p-6 md:p-7">
+        <h3 class="text-xl font-medium text-balance">Nie wiesz, co wybrać?</h3>
+        <p class="mt-2 mb-4 text-muted md:mt-3 md:mb-6">Zadzwoń, a dobiorę zabieg do Twojej skóry i oczekiwań.</p>
+        <a href={site.tel} class="btn btn-primary mt-auto self-start">Zadzwoń</a>
+      </li>
     </ul>
-
-    <a href="#zabiegi" class="btn btn-secondary mt-8">Zobacz pełny cennik</a>
   </div>
 </section>
 

@@ -1,11 +1,9 @@
 ---
-import { categories, site } from '../data/site';
+import { categories } from '../data/site';
 ---
 <section id="zabiegi" class="section bg-white">
   <div class="wrap max-w-4xl!">
-    <p class="eyebrow">Ceny</p>
     <h2 class="h2">Cennik</h2>
-    <p class="lead mt-4">Ceny mogą ulec zmianie, potwierdź je przy umawianiu wizyty.</p>
 
     <div class="tabs mt-10" role="tablist" aria-label="Kategorie zabiegów" hidden>
       <span class="indicator" aria-hidden="true"></span>
@@ -30,8 +28,6 @@ import { categories, site } from '../data/site';
         </ul>
       </div>
     ))}
-
-    <a href={site.tel} class="btn btn-primary mt-8">Umów wizytę: {site.phone}</a>
   </div>
 </section>
 
@@ -49,7 +45,8 @@ import { categories, site } from '../data/site';
     transition: transform 220ms var(--ease-in-out);
   }
   .tabs[data-instant] .indicator { transition: none; }
-  [role='tab'] { position: relative; min-height: 2.75rem; padding-inline: 0.5rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.2; }
+  [role='tab'] { position: relative; min-height: 2.75rem; padding-inline: 0.5rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.2; transition: transform 140ms var(--ease-out); }
+  [role='tab']:active { transform: scale(0.97); }
 </style>
 
 <script>

@@ -1,0 +1,85 @@
+---
+import { categories, site } from '../data/site';
+---
+<section id="zabiegi" class="section bg-white">
+  <div class="wrap max-w-4xl!">
+    <p class="eyebrow">Oferta</p>
+    <h2 class="h2">Zabiegi i ceny</h2>
+    <p class="lead mt-4">Ceny mogą ulec zmianie, potwierdź je przy umawianiu wizyty.</p>
+
+    <div class="tabs mt-10" role="tablist" aria-label="Kategorie zabiegów" hidden>
+      <span class="indicator" aria-hidden="true"></span>
+      {categories.map((c, i) => (
+        <button type="button" role="tab" id={`tab-${c.id}`} aria-controls={c.id} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1}>{c.label}</button>
+      ))}
+    </div>
+
+    {categories.map((c) => (
+      <div id={c.id} class="panel mt-6" role="tabpanel" aria-labelledby={`tab-${c.id}`}>
+        <h3 class="panel-title mb-2 text-xl font-medium">{c.label}</h3>
+        <ul class="divide-y divide-line">
+          {c.items.map((s) => (
+            <li class="flex items-baseline justify-between gap-6 py-4">
+              <div>
+                <p class="text-lg">{s.name}</p>
+                {s.note && <p class="mt-0.5 text-[0.9375rem] text-muted">{s.note}</p>}
+              </div>
+              <p class="shrink-0 text-right font-medium text-gold tabular-nums">{s.price}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))}
+
+    <a href={site.tel} class="btn btn-primary mt-8">Umów wizytę: {site.phone}</a>
+  </div>
+</section>
+
+<style>
+  .tabs {
+    position: relative; display: grid; grid-template-columns: repeat(3, 1fr);
+    padding: 0.25rem; border-radius: 999px; background: var(--color-tint);
+  }
+  .tabs[hidden] { display: none; }
+  .indicator {
+    position: absolute; top: 0.25rem; bottom: 0.25rem; left: 0.25rem;
+    width: calc((100% - 0.5rem) / 3); border-radius: 999px; background: #fff;
+    box-shadow: 0 1px 4px rgb(27 22 19 / 0.12);
+    transform: translateX(calc(var(--index, 0) * 100%));
+    transition: transform 220ms var(--ease-in-out);
+  }
+  .tabs[data-instant] .indicator { transition: none; }
+  [role='tab'] { position: relative; min-height: 2.75rem; padding-inline: 0.5rem; font-size: 0.9375rem; font-weight: 500; line-height: 1.2; }
+</style>
+
+<script>
+  const list = document.querySelector<HTMLElement>('#zabiegi [role="tablist"]')!;
+  const tabs = [...list.querySelectorAll<HTMLButtonElement>('[role="tab"]')];
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute('aria-controls')!)!);
+
+  // Bez JS widać wszystkie kategorie; z JS włączamy zakładki
+  list.hidden = false;
+  panels.forEach((p) => p.querySelector('.panel-title')!.classList.add('sr-only'));
+
+  function select(index: number, instant = false) {
+    list.toggleAttribute('data-instant', instant);
+    list.style.setProperty('--index', String(index));
+    tabs.forEach((t, i) => {
+      t.setAttribute('aria-selected', String(i === index));
+      t.tabIndex = i === index ? 0 : -1;
+      panels[i].hidden = i !== index;
+    });
+  }
+  select(0, true);
+
+  tabs.forEach((tab, i) => {
+    tab.addEventListener('click', (e) => select(i, e.detail === 0));
+    tab.addEventListener('keydown', (e) => {
+      const step = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!step) return;
+      const next = (i + step + tabs.length) % tabs.length;
+      select(next, true);
+      tabs[next].focus();
+    });
+  });
+</script>

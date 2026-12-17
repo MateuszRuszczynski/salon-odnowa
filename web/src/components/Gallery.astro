@@ -1,0 +1,133 @@
+---
+import { getImage, Image } from 'astro:assets';
+import big from '../assets/instagram-02-rzesy-z-logo.jpg';
+import brows from '../assets/instagram-07-lifting-rzes-laminacja-brwi-przed-po.jpg';
+import lamination from '../assets/instagram-04-laminacja-brwi-i-rzesy.jpg';
+import peptide from '../assets/instagram-05-terapia-peptydowa-przed-po.jpg';
+import face from '../assets/facebook-03-zabieg-na-twarz-przed-po.jpg';
+import wide from '../assets/facebook-06-rzesy-8d.jpg';
+import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
+import eightd from '../assets/instagram-06-rzesy-8d.jpg';
+import { site } from '../data/site';
+
+const shots = [
+  { src: big, label: 'Stylizacja rzęs', span: 'col-span-2 row-span-2' },
+  { src: brows, label: 'Lifting rzęs i laminacja brwi, przed i po' },
+  { src: lamination, label: 'Laminacja brwi' },
+  { src: peptide, label: 'Terapia peptydowa, przed i po' },
+  { src: face, label: 'Zabieg na twarz, przed i po' },
+  { src: wide, label: 'Rzęsy 8D', span: 'col-span-2' },
+  { src: eye, label: 'Rzęsy i brwi' },
+  { src: eightd, label: 'Rzęsy 8D z bliska' },
+];
+const items = await Promise.all(
+  shots.map(async (s) => ({ ...s, full: (await getImage({ src: s.src, width: Math.min(s.src.width, 1400) })).src })),
+);
+---
+<section id="efekty" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Realizacje</p>
+    <h2 class="h2">Efekty prosto z salonu</h2>
+
+    <ul class="mt-10 grid grid-cols-2 gap-2 md:grid-cols-4 md:gap-3">
+      {items.map((s) => (
+        <li class={`shot ${s.span ?? ''}`}>
+          <button type="button" class={`relative block h-full w-full overflow-hidden rounded-2xl ${s.span === 'col-span-2' ? 'aspect-[2/1]' : 'aspect-square'}`} data-full={s.full} data-label={s.label} aria-label={`Powiększ: ${s.label}`}>
+            <Image src={s.src} alt={s.label} widths={[240, 480, 720, 960]} sizes="(min-width: 768px) 36rem, 100vw" class="absolute inset-0 h-full w-full object-cover" />
+          </button>
+        </li>
+      ))}
+    </ul>
+
+    <a href={site.instagram} target="_blank" rel="noopener" class="btn btn-secondary mt-8">Więcej na Instagramie</a>
+  </div>
+
+  <dialog class="lightbox" aria-label="Powiększone zdjęcie">
+    <figure>
+      <img alt="" />
+      <figcaption class="mt-3 text-center text-white"></figcaption>
+    </figure>
+    <button type="button" class="btn btn-secondary btn-sm close">Zamknij</button>
+  </dialog>
+</section>
+
+<style>
+  .lightbox {
+    margin: auto; padding: 0; border: 0; background: transparent; overflow: visible;
+    max-width: min(92vw, 44rem); text-align: center;
+  }
+  .lightbox img { max-height: 72vh; width: auto; max-width: 100%; margin-inline: auto; border-radius: 1rem; }
+  .lightbox::backdrop { background: rgb(27 22 19 / 0.82); }
+  .lightbox[open]::backdrop { transition: opacity 200ms ease; @starting-style { opacity: 0; } }
+  .lightbox[data-closing]::backdrop { opacity: 0; }
+  .close { margin-top: 1rem; }
+</style>
+
+<script>
+  import { animate } from 'motion/mini';
+  import { inView, spring } from 'motion';
+
+  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const dialog = document.querySelector<HTMLDialogElement>('.lightbox')!;
+  const full = dialog.querySelector('img')!;
+  const caption = dialog.querySelector('figcaption')!;
+  const transition = { type: spring, bounce: 0, duration: 0.4 } as const;
+  let origin: HTMLElement | null = null;
+
+  // Odsłonięcie przy pierwszym wejściu w ekran (tylko to, co jest jeszcze niewidoczne)
+  if (!reduce.matches) {
+    document.querySelectorAll<HTMLElement>('#efekty .shot').forEach((el, i) => {
+      if (el.getBoundingClientRect().top < window.innerHeight) return;
+      // Przycinamy przycisk, a obserwujemy <li>: w pełni przycięty element nie liczy się jako widoczny
+      const tile = el.querySelector<HTMLElement>('button')!;
+      tile.style.clipPath = 'inset(0 0 100% 0 round 1rem)';
+      const stop = inView(el, () => {
+        animate(tile, { clipPath: 'inset(0 0 0% 0 round 1rem)' }, { duration: 0.7, delay: (i % 4) * 0.06, ease: [0.23, 1, 0.32, 1] })
+          // po animacji usuwamy clip-path, żeby nie obcinał obrysu fokusu
+          .then(() => (tile.style.clipPath = ''));
+        stop();
+      }, { amount: 0.2 });
+    });
+  }
+
+  // Przekształcenie, które nakłada duże zdjęcie na miniaturę
+  function toOrigin() {
+    const from = origin!.getBoundingClientRect();
+    const current = full.style.transform;
+    full.style.transform = 'none';
+    const to = full.getBoundingClientRect();
+    full.style.transform = current;
+    const x = from.left + from.width / 2 - (to.left + to.width / 2);
+    const y = from.top + from.height / 2 - (to.top + to.height / 2);
+    return `translate(${x}px, ${y}px) scale(${from.width / to.width})`;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>('#efekty [data-full]').forEach((button) => {
+    button.addEventListener('click', async (e) => {
+      origin = button;
+      full.src = button.dataset.full!;
+      full.alt = caption.textContent = button.dataset.label!;
+      delete dialog.dataset.closing;
+      await full.decode().catch(() => {});
+      full.style.transform = '';
+      dialog.showModal();
+      // Otwarcie z klawiatury i reduced motion: bez ruchu
+      if (e.detail === 0 || reduce.matches) return;
+      animate(full, { transform: [toOrigin(), 'translate(0px, 0px) scale(1)'] }, transition);
+    });
+  });
+
+  async function close(fromPointer: boolean) {
+    if (fromPointer && !reduce.matches && origin) {
+      dialog.dataset.closing = '';
+      // Jeden klatkowy cel: ruch startuje z bieżącej pozycji, także w trakcie otwierania
+      await animate(full, { transform: toOrigin() }, { ...transition, duration: 0.3 });
+    }
+    dialog.close();
+  }
+
+  dialog.addEventListener('click', (e) => {
+    const target = e.target as Element;
+    if (target === dialog || target.closest('.close') || target === full) close(e.detail > 0);
+  });
+</script>

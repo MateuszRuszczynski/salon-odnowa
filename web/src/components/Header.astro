@@ -1,0 +1,61 @@
+---
+import { nav, site } from '../data/site';
+---
+<div id="top-sentinel" class="absolute top-0 h-2 w-px" aria-hidden="true"></div>
+<header class="site-header sticky top-0 z-40">
+  <div class="wrap flex h-18 items-center justify-between">
+    <a href="#" class="font-serif text-2xl tracking-[0.2em]">ODNOWA</a>
+    <nav class="hidden items-center gap-8 md:flex" aria-label="Główna">
+      {nav.map((l) => <a href={l.href} class="text-[0.9375rem] text-muted transition-colors hover:text-ink">{l.label}</a>)}
+    </nav>
+    <a href={site.tel} class="btn btn-primary btn-sm max-md:hidden!">Zadzwoń</a>
+    <button type="button" class="menu-toggle btn btn-secondary btn-sm md:hidden!" aria-expanded="false" aria-controls="mobile-menu">Menu</button>
+  </div>
+  <nav id="mobile-menu" class="mobile-menu md:hidden" aria-label="Mobilna">
+    {nav.map((l) => <a href={l.href} class="rounded-xl px-4 py-3 active:bg-tint">{l.label}</a>)}
+  </nav>
+</header>
+
+<style>
+  .site-header::before {
+    content: ''; position: absolute; inset: 0; z-index: -1;
+    background: rgb(248 245 239 / 0.72); backdrop-filter: blur(20px) saturate(180%);
+    border-bottom: 1px solid var(--color-line);
+    opacity: 0; transition: opacity 200ms ease;
+  }
+  .site-header[data-scrolled]::before { opacity: 1; }
+  .mobile-menu {
+    position: absolute; right: 1.25rem; top: 4.25rem; width: 13rem;
+    display: flex; flex-direction: column; padding: 0.5rem;
+    background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem;
+    box-shadow: 0 16px 40px rgb(27 22 19 / 0.12);
+    transform-origin: top right; transform: scale(0.95); opacity: 0; visibility: hidden;
+    transition: transform 160ms var(--ease-out), opacity 160ms var(--ease-out), visibility 160ms;
+  }
+  .mobile-menu[data-open] { transform: scale(1); opacity: 1; visibility: visible; transition-duration: 220ms; }
+  @media (prefers-reduced-transparency: reduce) {
+    .site-header::before { background: var(--color-cream); backdrop-filter: none; }
+  }
+</style>
+
+<script>
+  const header = document.querySelector<HTMLElement>('.site-header')!;
+  const toggle = header.querySelector<HTMLButtonElement>('.menu-toggle')!;
+  const menu = header.querySelector<HTMLElement>('#mobile-menu')!;
+
+  new IntersectionObserver(([e]) => header.toggleAttribute('data-scrolled', !e.isIntersecting))
+    .observe(document.getElementById('top-sentinel')!);
+
+  const setOpen = (open: boolean) => {
+    menu.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  toggle.addEventListener('click', () => setOpen(!menu.hasAttribute('data-open')));
+  menu.addEventListener('click', (e) => (e.target as Element).closest('a') && setOpen(false));
+  document.addEventListener('pointerdown', (e) => {
+    if (!menu.contains(e.target as Node) && !toggle.contains(e.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && menu.hasAttribute('data-open')) { setOpen(false); toggle.focus(); }
+  });
+</script>

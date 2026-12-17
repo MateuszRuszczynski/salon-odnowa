@@ -1,0 +1,32 @@
+---
+import { site } from '../data/site';
+---
+<section id="kontakt" class="section">
+  <div class="wrap">
+    <p class="eyebrow">Kontakt</p>
+    <h2 class="h2">Umów wizytę</h2>
+    <p class="lead mt-4">Terminy ustalamy telefonicznie.</p>
+    <a href={site.tel} class="mt-6 inline-block text-[clamp(2.5rem,8vw,4.5rem)] font-medium tracking-[-0.03em] tabular-nums">{site.phone}</a>
+
+    <dl class="mt-10 grid gap-8 border-t border-line pt-8 sm:grid-cols-3">
+      <div>
+        <dt class="text-muted">Adres</dt>
+        <dd class="mt-1">{site.address}<br /><a class="text-gold underline underline-offset-4" href={site.map} target="_blank" rel="noopener">Wyznacz trasę</a></dd>
+      </div>
+      <div>
+        <dt class="text-muted">Napisz</dt>
+        <dd class="mt-1"><a href={`mailto:${site.email}`}>{site.email}</a></dd>
+      </div>
+      <div>
+        <dt class="text-muted">Śledź salon</dt>
+        <dd class="mt-1 flex gap-4"><a href={site.facebook} target="_blank" rel="noopener">Facebook</a><a href={site.instagram} target="_blank" rel="noopener">Instagram</a></dd>
+      </div>
+    </dl>
+  </div>
+</section>
+<footer class="border-t border-line py-8 text-sm text-muted">
+  <p class="wrap">© {new Date().getFullYear()} Odnowa · Salon urody Pauli Bryndzi</p>
+</footer>
+<a href={site.tel} class="glass fixed inset-x-0 bottom-0 z-30 block border-t border-line px-5 pt-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] md:hidden">
+  <span class="btn btn-primary w-full">Zadzwoń: {site.phone}</span>
+</a>

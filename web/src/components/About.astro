@@ -1,0 +1,28 @@
+---
+import { Image } from 'astro:assets';
+import paula from '../assets/facebook-02-paula-portret.jpg';
+
+const values = [
+  ['Indywidualne podejście', 'Każdy zabieg dobieram do Twojej urody i potrzeb.'],
+  ['Precyzja i jakość', 'Stawiam na bezpieczeństwo i naturalne piękno.'],
+  ['Chwila dla siebie', 'Spokojne miejsce, w którym możesz odetchnąć.'],
+];
+---
+<section id="o-mnie" class="section bg-white">
+  <div class="wrap grid items-center gap-10 md:grid-cols-[5fr_6fr] md:gap-16">
+    <Image src={paula} alt="Paula Bryndzia, właścicielka salonu Odnowa" widths={[400, 640, 947]} sizes="(min-width: 768px) 28rem, 100vw" class="aspect-[4/5] w-full rounded-[2rem] object-cover" />
+    <div>
+      <p class="eyebrow">Poznaj mnie</p>
+      <h2 class="h2">Cześć, jestem Paula</h2>
+      <p class="lead mt-6">Stworzyłam Odnowę, żeby piękno spotykało się tu z troską i profesjonalizmem. Specjalizuję się w stylizacji rzęs i brwi oraz pielęgnacji twarzy, a swoje umiejętności stale rozwijam na szkoleniach.</p>
+      <dl class="mt-8 divide-y divide-line">
+        {values.map(([title, text]) => (
+          <div class="py-4">
+            <dt class="text-lg font-medium">{title}</dt>
+            <dd class="text-muted">{text}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </div>
+</section>

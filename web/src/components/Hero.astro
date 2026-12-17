@@ -1,0 +1,30 @@
+---
+import { Image } from 'astro:assets';
+import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
+import { site } from '../data/site';
+---
+<section class="wrap grid items-center gap-10 pt-8 pb-12 md:grid-cols-[1.1fr_1fr] md:gap-16 md:pt-12">
+  <div>
+    <p class="eyebrow enter">Salon urody w Pieniężnie</p>
+    <h1 class="enter text-[clamp(2.75rem,7vw,5rem)] leading-[1.02] font-medium tracking-[-0.03em]" style="--delay:60ms">
+      Twój moment na piękno.
+    </h1>
+    <p class="lead enter mt-6 max-w-md" style="--delay:130ms">
+      Rzęsy, brwi i pielęgnacja twarzy, dobierane indywidualnie i z dbałością o każdy detal.
+    </p>
+    <div class="enter mt-8 flex flex-wrap gap-3" style="--delay:190ms">
+      <a href={site.tel} class="btn btn-primary">Zadzwoń i umów</a>
+      <a href="#zabiegi" class="btn btn-secondary">Zobacz cennik</a>
+    </div>
+  </div>
+  <div class="enter" style="--delay:100ms">
+    <Image
+      src={eye}
+      alt="Stylizacja rzęs wykonana w salonie Odnowa"
+      widths={[480, 720, 1080]}
+      sizes="(min-width: 768px) 34rem, 100vw"
+      priority
+      class="aspect-[4/5] max-h-[40rem] w-full rounded-[2rem] object-cover"
+    />
+  </div>
+</section>

@@ -1,0 +1,17 @@
+---
+import { Image } from 'astro:assets';
+import voucher from '../assets/instagram-03-voucher.jpg';
+import { site } from '../data/site';
+---
+<section class="section">
+  <div class="wrap">
+    <div class="grid overflow-hidden rounded-[2rem] bg-ink text-white md:grid-cols-2">
+      <div class="self-center p-8 md:p-14">
+        <h2 class="h2">Voucher na prezent</h2>
+        <p class="mt-4 text-lg text-white/75">Na dowolną kwotę lub wybrany zabieg, do odbioru w salonie.</p>
+        <a href={site.tel} class="btn btn-secondary mt-8 text-ink">Zamów telefonicznie</a>
+      </div>
+      <Image src={voucher} alt="Voucher podarunkowy salonu Odnowa" widths={[480, 800, 1104]} sizes="(min-width: 768px) 36rem, 100vw" class="h-80 w-full object-cover md:h-[30rem]" />
+    </div>
+  </div>
+</section>

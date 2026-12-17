@@ -1,0 +1,89 @@
+<div class="chat fixed right-4 bottom-24 z-40 md:right-6 md:bottom-6">
+  <div id="chat-panel" class="panel" role="dialog" aria-label="Asystentka Odnowa">
+    <div class="bg-ink px-5 py-4 text-white">
+      <p class="font-serif text-lg">Asystentka Odnowa</p>
+      <p class="text-sm text-white/70">Zabiegi, ceny i pielęgnacja</p>
+    </div>
+    <div class="log" role="log" aria-live="polite">
+      <p class="msg bot">Cześć! Zapytaj mnie o zabiegi, ceny lub pielęgnację rzęs.</p>
+    </div>
+    <form class="flex gap-2 border-t border-line p-2" autocomplete="off">
+      <input class="min-w-0 flex-1 rounded-full bg-cream px-4 py-2 text-base" placeholder="Napisz wiadomość…" aria-label="Wiadomość" maxlength="1000" required />
+      <button type="submit" class="btn btn-primary btn-sm">Wyślij</button>
+    </form>
+  </div>
+  <button type="button" class="toggle btn btn-primary shadow-lg" aria-expanded="false" aria-controls="chat-panel">Zapytaj</button>
+</div>
+
+<style>
+  .chat { display: flex; flex-direction: column; align-items: flex-end; }
+  .panel {
+    position: absolute; right: 0; bottom: calc(100% + 0.75rem);
+    width: min(22rem, calc(100vw - 2rem)); height: min(28rem, 62vh);
+    display: flex; flex-direction: column; overflow: hidden;
+    background: #fff; border: 1px solid var(--color-line); border-radius: 1.25rem;
+    box-shadow: 0 20px 60px rgb(27 22 19 / 0.18);
+    transform-origin: bottom right; transform: scale(0.95); opacity: 0; visibility: hidden;
+    transition: transform 180ms var(--ease-out), opacity 180ms var(--ease-out), visibility 180ms;
+  }
+  .panel[data-open] { transform: scale(1); opacity: 1; visibility: visible; transition-duration: 240ms; }
+  .log { flex: 1; overflow-y: auto; overscroll-behavior: contain; display: flex; flex-direction: column; gap: 0.5rem; padding: 1rem; }
+  /* :global, bo dymki tworzy skrypt */
+  .log :global(.msg) { max-width: 85%; padding: 0.5rem 0.875rem; border-radius: 1rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .log :global(.bot) { align-self: flex-start; background: var(--color-tint); }
+  .log :global(.user) { align-self: flex-end; background: var(--color-ink); color: #fff; }
+</style>
+
+<script>
+  const root = document.querySelector<HTMLElement>('.chat')!;
+  const panel = root.querySelector<HTMLElement>('#chat-panel')!;
+  const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
+  const log = root.querySelector<HTMLElement>('.log')!;
+  const form = root.querySelector('form')!;
+  const input = form.querySelector('input')!;
+  const send = form.querySelector('button')!;
+
+  function setOpen(open: boolean) {
+    panel.toggleAttribute('data-open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+    toggle.textContent = open ? 'Zamknij' : 'Zapytaj';
+    if (open) requestAnimationFrame(() => input.focus({ preventScroll: true }));
+  }
+  toggle.addEventListener('click', () => setOpen(!panel.hasAttribute('data-open')));
+  root.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && panel.hasAttribute('data-open')) { setOpen(false); toggle.focus(); }
+  });
+
+  function add(text: string, role: 'bot' | 'user') {
+    const p = document.createElement('p');
+    p.className = `msg ${role}`;
+    p.textContent = text;
+    log.append(p);
+    log.scrollTop = log.scrollHeight;
+    return p;
+  }
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    const message = input.value.trim();
+    if (!message || send.disabled) return;
+    input.value = '';
+    send.disabled = true;
+    add(message, 'user');
+    const pending = add('Piszę…', 'bot');
+    try {
+      const res = await fetch('/api/chat', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ message }),
+      });
+      if (!res.ok) throw new Error(String(res.status));
+      pending.textContent = (await res.json()).reply;
+    } catch {
+      pending.textContent = 'Nie udało się odpowiedzieć. Zadzwoń: 789 324 044.';
+    } finally {
+      send.disabled = false;
+      log.scrollTop = log.scrollHeight;
+    }
+  });
+</script>

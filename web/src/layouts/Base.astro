@@ -1,0 +1,33 @@
+---
+import '../styles/global.css';
+import { site } from '../data/site';
+
+const title = 'Odnowa – salon urody w Pieniężnie';
+const description = 'Odnowa – salon urody Pauli Bryndzi w Pieniężnie. Stylizacja rzęs i brwi, zabiegi na twarz i ciało. Cennik i kontakt.';
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'BeautySalon',
+  name: 'Odnowa Salon Urody',
+  description,
+  address: { '@type': 'PostalAddress', streetAddress: 'ul. Dworcowa 17b', addressLocality: 'Pieniężno', addressCountry: 'PL' },
+  telephone: '+48789324044',
+  email: site.email,
+  url: 'https://odnowa.pl',
+  sameAs: [site.facebook, site.instagram],
+};
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#f8f5ef" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <script type="application/ld+json" is:inline set:html={JSON.stringify(schema)} />
+  </head>
+  <body class="pb-20 md:pb-0">
+    <slot />
+  </body>
+</html>

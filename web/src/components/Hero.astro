@@ -3,28 +3,87 @@ import { Image } from 'astro:assets';
 import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
 import { site } from '../data/site';
 ---
-<section class="wrap grid items-center gap-10 pt-8 pb-12 md:grid-cols-[1.1fr_1fr] md:gap-16 md:pt-12">
-  <div>
-    <p class="eyebrow enter">Salon urody w Pieniężnie</p>
-    <h1 class="enter text-[clamp(2.75rem,7vw,5rem)] leading-[1.02] font-medium tracking-[-0.03em]" style="--delay:60ms">
-      Twój moment na piękno.
+<section class="hero wrap grid items-center gap-12 pt-8 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-10">
+  <div class="text-center md:text-left">
+    <p class="enter flex items-center justify-center gap-3 text-xs font-medium tracking-[0.28em] text-gold uppercase md:justify-start">
+      <span class="h-px w-8 bg-gold-light" aria-hidden="true"></span>
+      Salon urody · Pieniężno
+    </p>
+
+    <h1 class="mt-5 font-serif text-[clamp(3.25rem,7.4vw,6.25rem)] leading-[1.02] tracking-[-0.01em]">
+      <span class="line"><span style="--delay: 80ms">Twój moment</span></span>
+      <span class="line"><span style="--delay: 170ms">na <em class="text-gold not-italic">piękno.</em></span></span>
     </h1>
-    <p class="lead enter mt-6 max-w-md" style="--delay:130ms">
+
+    <!-- Kreska z rzęsami, jak w logo: rysuje się po wejściu nagłówka -->
+    <svg viewBox="0 0 220 40" class="lash mx-auto mt-3 h-9 w-52 text-gold-light md:mx-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
+      <path pathLength="1" style="--delay: 500ms" d="M4 8C60 32 160 32 216 8" />
+      {['M42 21l-9 11', 'M68 25l-6 12', 'M96 27l-2 12', 'M124 27l2 12', 'M152 25l6 12', 'M178 21l9 11'].map((d, i) => (
+        <path pathLength="1" style={`--delay: ${900 + i * 50}ms`} d={d} />
+      ))}
+    </svg>
+
+    <p class="lead enter mx-auto mt-5 max-w-md md:mx-0" style="--delay: 260ms">
       Rzęsy, brwi i pielęgnacja twarzy, dobierane indywidualnie i z dbałością o każdy detal.
     </p>
-    <div class="enter mt-8 flex flex-wrap gap-3" style="--delay:190ms">
+    <div class="enter mt-8 flex flex-wrap justify-center gap-3 md:justify-start" style="--delay: 340ms">
       <a href={site.tel} class="btn btn-primary">Zadzwoń i umów</a>
       <a href="#zabiegi" class="btn btn-secondary">Zobacz cennik</a>
     </div>
   </div>
-  <div class="enter" style="--delay:100ms">
-    <Image
-      src={eye}
-      alt="Stylizacja rzęs wykonana w salonie Odnowa"
-      widths={[480, 720, 1080]}
-      sizes="(min-width: 768px) 34rem, 100vw"
-      priority
-      class="aspect-[4/5] max-h-[40rem] w-full rounded-[2rem] object-cover"
-    />
+
+  <div class="portrait relative mx-auto w-full max-w-[30rem] md:justify-self-end">
+    <div class="halo arch absolute -inset-3 border border-gold-light" aria-hidden="true"></div>
+    <div class="photo arch relative overflow-hidden">
+      <Image
+        src={eye}
+        alt="Stylizacja rzęs wykonana w salonie Odnowa"
+        widths={[480, 720, 1080]}
+        sizes="(min-width: 768px) 30rem, 100vw"
+        priority
+        class="h-full w-full object-cover"
+      />
+    </div>
+    <a href="#opisy" class="badge glass absolute bottom-5 left-1/2 -translate-x-1/2 rounded-2xl px-6 py-3 text-center whitespace-nowrap md:-left-8 md:translate-x-0">
+      <span class="block font-serif text-xl">Stylizacja rzęs</span>
+      <span class="block text-sm font-medium text-gold">od 160 zł</span>
+    </a>
   </div>
 </section>
+
+<style>
+  @media (min-width: 768px) {
+    .hero { min-height: min(calc(100svh - 4.25rem), 50rem); }
+  }
+
+  /* Łuk: klasyczne lustro w salonie */
+  .arch { border-radius: 999px 999px 2rem 2rem; }
+  .photo { aspect-ratio: 4 / 5; }
+  @media (min-width: 768px) {
+    /* całe zdjęcie mieści się na pierwszym ekranie */
+    .portrait { max-width: min(30rem, calc((100svh - 10rem) * 0.8)); min-width: 18rem; }
+  }
+
+  /* Wiersze nagłówka wysuwają się spod maski */
+  .line { display: block; overflow: hidden; padding-block: 0.06em 0.14em; margin-block: -0.06em -0.14em; }
+  .line > span { display: block; animation: rise 700ms var(--ease-out) var(--delay) both; }
+  @keyframes rise { from { transform: translateY(110%); } }
+
+  .lash path { stroke-dasharray: 1; animation: draw 500ms var(--ease-out) var(--delay) both; }
+  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+
+  .photo { animation: fade-in 500ms ease both; }
+  .photo :global(img) { animation: settle 1200ms var(--ease-out) both; }
+  .halo { animation: halo 900ms var(--ease-out) 250ms both; }
+  .badge { border: 1px solid rgb(255 255 255 / 0.6); animation: fade-up 500ms var(--ease-out) 650ms both; }
+  @keyframes fade-in { from { opacity: 0; } }
+  @keyframes settle { from { transform: scale(1.08); } }
+  @keyframes halo { from { opacity: 0; transform: scale(0.96); } }
+  /* osobna właściwość translate, żeby nie nadpisać wyśrodkowania */
+  @keyframes fade-up { from { opacity: 0; transform: translateY(10px); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .line > span, .halo, .badge { animation-name: fade-in; }
+    .lash path, .photo :global(img) { animation: none; }
+  }
+</style>

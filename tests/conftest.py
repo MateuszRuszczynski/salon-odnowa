@@ -1,0 +1,73 @@
+import json
+import os
+from collections.abc import Callable, Iterator
+from typing import Any
+
+import httpx
+import pytest
+from fastapi.testclient import TestClient
+from groq import AsyncGroq
+
+os.environ["ALLOWED_ORIGINS"] = "http://localhost:4321"
+
+from backend.limiter import limiter
+from backend.main import app
+from backend.services import groq_client
+
+
+class FakeGroqApi:
+    def __init__(self) -> None:
+        self.requests: list[dict[str, Any]] = []
+        self.reply: str | None = "Odpowiedź"
+        self.status = 200
+        self.error: type[httpx.TransportError] | None = None
+
+    def handle(self, request: httpx.Request) -> httpx.Response:
+        self.requests.append(json.loads(request.content))
+        if self.error:
+            raise self.error("simulated failure", request=request)
+        if self.status != 200:
+            return httpx.Response(self.status, json={})
+        message = {"role": "assistant", "content": self.reply}
+        return httpx.Response(
+            200,
+            json={
+                "id": "test",
+                "object": "chat.completion",
+                "created": 0,
+                "model": groq_client.MODEL,
+                "choices": [{"index": 0, "finish_reason": "stop", "message": message}],
+            },
+        )
+
+
+@pytest.fixture(autouse=True)
+def isolated_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
+    for name in ("GROQ_API_KEY", "CHAT_RATE_LIMIT", "CHAT_DAILY_LIMIT"):
+        monkeypatch.delenv(name, raising=False)
+    monkeypatch.setattr(groq_client, "_client", None)
+    limiter.reset()
+    yield
+    limiter.reset()
+
+
+@pytest.fixture
+def groq_api(monkeypatch: pytest.MonkeyPatch) -> FakeGroqApi:
+    fake = FakeGroqApi()
+    http_client = httpx.AsyncClient(transport=httpx.MockTransport(fake.handle))
+    client = AsyncGroq(api_key="test-key", max_retries=0, http_client=http_client)
+    monkeypatch.setattr(groq_client, "_client", client)
+    return fake
+
+
+@pytest.fixture
+def make_client() -> Callable[[str], TestClient]:
+    def make(ip: str) -> TestClient:
+        return TestClient(app, client=(ip, 50000))
+
+    return make
+
+
+@pytest.fixture
+def client(make_client: Callable[[str], TestClient]) -> TestClient:
+    return make_client("10.0.0.1")

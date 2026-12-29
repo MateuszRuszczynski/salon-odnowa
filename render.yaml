@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: salon-odnowa
+    runtime: python
+    plan: free
+    region: frankfurt
+    buildCommand: uv sync --locked --no-dev && npm --prefix web ci && npm --prefix web run build
+    startCommand: uv run --no-sync uvicorn backend.main:app --host 0.0.0.0 --port $PORT --forwarded-allow-ips='*'
+    healthCheckPath: /
+    autoDeployTrigger: checksPass
+    envVars:
+      - key: GROQ_API_KEY
+        sync: false
+      - key: PYTHON_VERSION
+        value: 3.14.7
+      - key: NODE_VERSION
+        value: 24.24.0
+      - key: NOINDEX
+        value: "true"

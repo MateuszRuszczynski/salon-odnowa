@@ -60,6 +60,16 @@ uv run uvicorn backend.main:app
 
 Strona i API: http://127.0.0.1:8000. Katalog `web/dist` nie trafia do repozytorium, więc na serwerze trzeba wykonać build.
 
+## Wdrożenie na Render
+
+Plik `render.yaml` opisuje jedną darmową usługę, która serwuje stronę i API.
+
+1. W panelu Render wybierz **New → Blueprint** i wskaż to repozytorium.
+2. Podaj `GROQ_API_KEY`, gdy panel o niego poprosi.
+3. Po wdrożeniu strona jest pod adresem `https://<nazwa>.onrender.com`. Kolejne pushe na `main` wdrażają się same, gdy przejdzie CI.
+
+Adres strony do podglądu linków jest brany przy buildzie z `SITE_URL`, a bez niego z `RENDER_EXTERNAL_URL`, który ustawia Render. `NOINDEX=true` blokuje indeksowanie w Google; po zatwierdzeniu strony usuń tę zmienną z `render.yaml`.
+
 ## Konfiguracja
 
 | Zmienna | Domyślnie | Znaczenie |
@@ -120,6 +130,8 @@ Testy nie łączą się z Groq: odpowiedzi modelu udaje `httpx.MockTransport`. T
 
 - Darmowy plan Groq daje 100 zapytań na dobę i 8000 tokenów na minutę, dlatego wspólny limit to `100/day`. Przy większym ruchu potrzebny jest płatny plan.
 - Liczniki limitów są w pamięci procesu. Restart je zeruje, a przy kilku workerach każdy liczy osobno. Rozwiązaniem byłby Redis.
+- Darmowa usługa na Render zasypia po 15 minutach bez ruchu, pierwsze wejście trwa potem około minuty, a liczniki limitów się zerują.
+- Na Render serwer ufa nagłówkowi `X-Forwarded-For` od każdego (`--forwarded-allow-ips='*'`), więc limit na IP da się obejść podrobionym adresem. Wspólny limit dzienny nadal działa.
 - Za reverse proxy trzeba wskazać jego adres, inaczej wszyscy klienci będą mieli to samo IP:
   ```bash
   uv run uvicorn backend.main:app --forwarded-allow-ips="ADRES_PROXY"

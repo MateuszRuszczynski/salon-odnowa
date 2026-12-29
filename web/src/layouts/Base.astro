@@ -21,9 +21,10 @@ const schema = {
   address: { '@type': 'PostalAddress', streetAddress: 'ul. Dworcowa 17b', addressLocality: 'Pieniężno', addressCountry: 'PL' },
   telephone: site.telephone,
   email: site.email,
-  url: 'https://odnowa.pl',
+  url: Astro.site?.href,
   sameAs: [site.facebook, site.instagram],
 };
+const noindex = process.env.NOINDEX === 'true';
 const og = await getImage({ src: cover, width: 1080, height: 567, fit: 'cover', format: 'jpg' });
 const ogImage = new URL(og.src, Astro.site).href;
 ---
@@ -36,6 +37,7 @@ const ogImage = new URL(og.src, Astro.site).href;
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <title>{title}</title>
     <meta name="description" content={description} />
+    {noindex && <meta name="robots" content="noindex" />}
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pl_PL" />
     <meta property="og:site_name" content="Odnowa" />

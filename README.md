@@ -4,11 +4,13 @@
 
 Strona salonu urody Odnowa w Pieniężnie z cennikiem, galerią efektów i asystentem, który odpowiada na pytania o zabiegi, ceny i pielęgnację na podstawie bazy wiedzy salonu.
 
+![Strona salonu z otwartym czatem](.github/screenshot.jpg)
+
 ## Stack
 
 - **Backend:** Python 3.14, FastAPI, Pydantic, Groq API, slowapi
 - **Frontend:** Astro, Tailwind CSS, Motion, TypeScript
-- **Jakość:** pytest, ruff, mypy, pre-commit, GitHub Actions
+- **Jakość:** pytest, Vitest, ruff, mypy, astro check, pre-commit, GitHub Actions
 - **Zależności:** uv, npm
 
 ## Jak to działa
@@ -17,7 +19,7 @@ Strona salonu urody Odnowa w Pieniężnie z cennikiem, galerią efektów i asyst
 flowchart LR
     B[Przeglądarka] -->|strona statyczna| F[FastAPI]
     B -->|POST /api/chat + historia| F
-    K[(knowledge.md, pricing.json, faq.json)] --> F
+    K[(knowledge.md, pricing.json, faq.json, contact.json)] --> F
     F -->|zasady + baza wiedzy + historia| G[Groq API]
 ```
 
@@ -63,12 +65,13 @@ Strona i API: http://127.0.0.1:8000. Katalog `web/dist` nie trafia do repozytori
 | Zmienna | Domyślnie | Znaczenie |
 |---|---|---|
 | `GROQ_API_KEY` | brak | klucz API Groq |
-| `GROQ_MODEL` | `qwen/qwen3.8-27b` | model odpowiadający na czacie |
-| `CHAT_RATE_LIMIT` | `10/minute` | limit zapytań z jednego adresu IP |
-| `CHAT_DAILY_LIMIT` | `500/day` | wspólny limit dla wszystkich |
+| `GROQ_MODEL` | `openai/gpt-oss-120b` | model odpowiadający na czacie |
+| `GROQ_REASONING_EFFORT` | `low` | `low`, `medium` lub `high`; pusta wartość dla modeli bez tej opcji |
+| `CHAT_RATE_LIMIT` | `10/day` | limit zapytań z jednego adresu IP |
+| `CHAT_DAILY_LIMIT` | `100/day` | wspólny limit dla wszystkich |
 | `ALLOWED_ORIGINS` | `http://localhost:4321,http://127.0.0.1:8000` | domeny, które mogą wywoływać API z przeglądarki |
 
-Ustawienia czyta `backend/config.py` (pydantic-settings): ze zmiennych środowiskowych, a potem z pliku `.env`. Tam też można zmienić `GROQ_MAX_TOKENS`, `GROQ_TEMPERATURE`, `GROQ_TIMEOUT_SECONDS` i `GROQ_MAX_RETRIES`.
+Ustawienia czyta `backend/config.py` (pydantic-settings): ze zmiennych środowiskowych, a potem z pliku `.env`. Tam też można zmienić `GROQ_MAX_TOKENS`, `GROQ_TEMPERATURE`, `GROQ_TIMEOUT_SECONDS` i `GROQ_MAX_RETRIES`. Błędny zapis limitu lub uszkodzony plik z danymi zatrzymuje aplikację przy starcie.
 
 ## API
 
@@ -84,6 +87,7 @@ Ustawienia czyta `backend/config.py` (pydantic-settings): ze zmiennych środowis
 
 | Kod | Kiedy |
 |---|---|
+| 413 | treść żądania większa niż 100 000 bajtów |
 | 422 | niepoprawna lub za długa historia rozmowy |
 | 429 | przekroczony limit zapytań |
 | 503 | model jest niedostępny albo brakuje klucza |
@@ -93,9 +97,11 @@ Limity historii: 10 wiadomości, 12 000 znaków łącznie, 1000 znaków na pytan
 ## Testy
 
 ```bash
-uv run pytest
+uv run pytest --cov=backend
 uv run ruff check .
 uv run mypy backend tests
+npm --prefix web run check
+npm --prefix web test
 uv run pre-commit install
 ```
 
@@ -106,14 +112,19 @@ Testy nie łączą się z Groq: odpowiedzi modelu udaje `httpx.MockTransport`. T
 - **Backend zamiast wywołań z przeglądarki:** klucz API zostaje na serwerze, a limity da się wyegzekwować.
 - **Cała baza wiedzy w prompcie, bez wyszukiwania (RAG):** baza mieści się w jednym krótkim pliku, więc indeks i embeddingi byłyby zbędną złożonością.
 - **Historia rozmowy po stronie przeglądarki:** serwer nie przechowuje rozmów i nie potrzebuje bazy danych. Historię można sfałszować, dlatego rola `system` jest odrzucana, a rozmiar ograniczony.
-- **Limit na IP sprawdzany przed dziennym:** zablokowany klient nie zużywa wspólnej puli.
+- **Limit na IP sprawdzany przed wspólnym:** zablokowany klient nie zużywa wspólnej puli, a dzienny limit na IP ogranicza jedną osobę do dziesiątej części puli.
+- **Model `openai/gpt-oss-120b`:** ma w Groq status produkcyjny (modele Preview mogą zniknąć z krótkim wyprzedzeniem) i w próbie ośmiu pytań po polsku nie wymyślał cen ani usług. Zdarza mu się pominąć pozycję przy pytaniu o kilka zabiegów naraz.
+- **Jedno źródło danych:** ceny, FAQ i telefon leżą w `backend/data/` i korzystają z nich strona oraz czat. Brak ceny dla karty zabiegu przerywa build.
 
 ## Ograniczenia
 
+- Darmowy plan Groq daje 100 zapytań na dobę i 8000 tokenów na minutę, dlatego wspólny limit to `100/day`. Przy większym ruchu potrzebny jest płatny plan.
 - Liczniki limitów są w pamięci procesu. Restart je zeruje, a przy kilku workerach każdy liczy osobno. Rozwiązaniem byłby Redis.
 - Za reverse proxy trzeba wskazać jego adres, inaczej wszyscy klienci będą mieli to samo IP:
   ```bash
   uv run uvicorn backend.main:app --forwarded-allow-ips="ADRES_PROXY"
   ```
-- Cennik i FAQ są w `backend/data/pricing.json` i `faq.json`, wspólnych dla strony i czata. Ceny na kartach zabiegów (`web/src/data/site.ts`, `Hero.astro`) są jeszcze wpisane osobno.
+- Baza wiedzy jest wczytywana raz przy starcie, więc po zmianie plików w `backend/data/` trzeba zrestartować serwer.
+- Wielu klientów sieci komórkowej może dzielić jeden adres IP, a więc i limit.
+- Polityka prywatności (`/polityka-prywatnosci/`) to szkic, który wymaga akceptacji właścicielki.
 - Model może się pomylić. Instrukcje ograniczają go do bazy wiedzy, ale tego nie gwarantują.

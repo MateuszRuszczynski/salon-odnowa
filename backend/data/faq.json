@@ -1,7 +1,7 @@
 [
   {
     "q": "Jak umówić wizytę?",
-    "a": "Zadzwoń pod 789 324 044 albo napisz do mnie na Facebooku lub Instagramie."
+    "a": "Zadzwoń pod {phone} albo napisz do mnie na Facebooku lub Instagramie."
   },
   {
     "q": "Jak długo trzymają się przedłużane rzęsy?",

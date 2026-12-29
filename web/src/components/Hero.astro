@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
-import { site } from '../data/site';
+import { priceOf, site } from '../data/site';
 import Logo from './Logo.astro';
 ---
 <section class="hero wrap grid items-center gap-12 pt-8 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-10">
@@ -36,7 +36,7 @@ import Logo from './Logo.astro';
     </div>
     <a href="#opisy" class="badge glass absolute bottom-5 left-1/2 -translate-x-1/2 rounded-2xl px-6 py-3 text-center whitespace-nowrap md:-left-8 md:translate-x-0">
       <span class="block font-serif text-xl">Stylizacja rzęs</span>
-      <span class="block text-sm font-medium text-gold">190 zł</span>
+      <span class="block text-sm font-medium text-gold">{priceOf('Stylizacja rzęs')}</span>
     </a>
   </div>
 </section>

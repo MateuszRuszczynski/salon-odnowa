@@ -4,7 +4,7 @@ Salon urody Odnowa, Pieniężno. Informacje spisane w pierwszej osobie.
 
 ## Dane kontaktowe
 
-- Telefon: 789 324 044
+- Telefon: {phone}
 - E-mail: p.bryndzia@gmail.com
 - Adres: ul. Dworcowa 17b, Pieniężno
 - Facebook i Instagram: profile salonu (czat sam dodaje odnośniki)

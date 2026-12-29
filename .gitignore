@@ -8,3 +8,4 @@ dist/
 .uv/
 docs
 .DS_Store
+.coverage

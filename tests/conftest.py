@@ -14,6 +14,7 @@ from backend.config import settings
 from backend.limiter import limiter
 from backend.main import app
 from backend.services import groq_client
+from backend.services.prompt import build_system_prompt
 
 
 class FakeGroqApi:
@@ -21,6 +22,8 @@ class FakeGroqApi:
         self.requests: list[dict[str, Any]] = []
         self.reply: str | None = "Odpowiedź"
         self.status = 200
+        self.finish_reason = "stop"
+        self.has_choices = True
         self.error: type[httpx.TransportError] | None = None
 
     def handle(self, request: httpx.Request) -> httpx.Response:
@@ -30,6 +33,7 @@ class FakeGroqApi:
         if self.status != 200:
             return httpx.Response(self.status, json={})
         message = {"role": "assistant", "content": self.reply}
+        choice = {"index": 0, "finish_reason": self.finish_reason, "message": message}
         return httpx.Response(
             200,
             json={
@@ -37,7 +41,7 @@ class FakeGroqApi:
                 "object": "chat.completion",
                 "created": 0,
                 "model": settings.groq_model,
-                "choices": [{"index": 0, "finish_reason": "stop", "message": message}],
+                "choices": [choice] if self.has_choices else [],
             },
         )
 
@@ -49,8 +53,10 @@ def isolated_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(settings, "chat_daily_limit", "500/day")
     monkeypatch.setattr(groq_client, "_client", None)
     limiter.reset()
+    build_system_prompt.cache_clear()
     yield
     limiter.reset()
+    build_system_prompt.cache_clear()
 
 
 @pytest.fixture

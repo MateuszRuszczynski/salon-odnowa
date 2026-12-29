@@ -3,7 +3,7 @@ import { faq, site } from '../data/site';
 
 const href = (part: string) =>
   part.startsWith('Facebook') ? site.facebook : part.startsWith('Instagram') ? site.instagram : part === site.phone ? site.tel : null;
-const parts = (text: string) => text.split(/(Facebook\w*|Instagram\w*|789 324 044)/);
+const parts = (text: string) => text.split(new RegExp(`(Facebook\\w*|Instagram\\w*|${site.phone})`));
 ---
 <section id="faq" class="section">
   <div class="wrap max-w-3xl!">
@@ -16,7 +16,7 @@ const parts = (text: string) => text.split(/(Facebook\w*|Instagram\w*|789 324 04
           </summary>
           <p class="pb-5 leading-relaxed text-muted">
             {parts(f.a).map((part) => href(part)
-              ? <a class="text-gold underline underline-offset-4" href={href(part)!} target={part.startsWith('7') ? undefined : '_blank'} rel="noopener">{part}</a>
+              ? <a class="text-gold underline underline-offset-4" href={href(part)!} target={part === site.phone ? undefined : '_blank'} rel="noopener">{part}</a>
               : part)}
           </p>
         </details>

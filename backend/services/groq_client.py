@@ -1,13 +1,17 @@
 import logging
 
-from groq import AsyncGroq, GroqError
+from groq import AsyncGroq, GroqError, omit
 from groq.types.chat import ChatCompletionMessageParam
 
 from backend.config import settings
+from backend.content import contact
 from backend.errors import LLMUnavailableError
 from backend.schemas import ChatMessage
 
 logger = logging.getLogger(__name__)
+
+EMPTY_REPLY_MESSAGE = "Przepraszam, nie udało mi się wygenerować odpowiedzi."
+TRUNCATED_REPLY_SUFFIX = f"Po szczegóły zadzwoń: {contact.phone}."
 
 _client: AsyncGroq | None = None
 
@@ -45,16 +49,25 @@ async def chat_completion(system_prompt: str, history: list[ChatMessage]) -> str
     try:
         response = await client.chat.completions.create(
             model=settings.groq_model,
-            max_tokens=settings.groq_max_tokens,
+            max_completion_tokens=settings.groq_max_tokens,
             temperature=settings.groq_temperature,
+            reasoning_effort=settings.groq_reasoning_effort or omit,
             messages=build_messages(system_prompt, history),
         )
     except GroqError as exc:
         logger.exception("Groq API call failed.")
         raise LLMUnavailableError from exc
 
-    content = response.choices[0].message.content
+    if not response.choices:
+        logger.error("Groq returned no choices.")
+        raise LLMUnavailableError
+
+    choice = response.choices[0]
+    content = choice.message.content
     if not content or not content.strip():
         logger.warning("Groq returned an empty response.")
-        return "Przepraszam, nie udało mi się wygenerować odpowiedzi."
+        return EMPTY_REPLY_MESSAGE
+    if choice.finish_reason == "length":
+        logger.warning("Groq reply was cut off at the token limit.")
+        return f"{content.rstrip()}… {TRUNCATED_REPLY_SUFFIX}"
     return str(content)

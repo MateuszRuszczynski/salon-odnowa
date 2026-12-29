@@ -1,0 +1,32 @@
+---
+import Base from '../layouts/Base.astro';
+import { site } from '../data/site';
+
+const link = 'text-gold underline underline-offset-4';
+---
+<Base title="Polityka prywatności – Odnowa" description="Jak strona salonu Odnowa przetwarza dane, w tym wiadomości wysyłane na czacie.">
+  <main class="wrap max-w-3xl! py-12 leading-relaxed">
+    <a class={link} href="/">← Wróć na stronę salonu</a>
+    <h1 class="h2 mt-8">Polityka prywatności</h1>
+
+    <h2 class="mt-10 text-xl font-medium">Kto odpowiada za Twoje dane</h2>
+    <p class="mt-3">Administratorem danych jest Paula Bryndzia, salon urody Odnowa, {site.address}. Kontakt: <a class={link} href={`mailto:${site.email}`}>{site.email}</a>, tel. <a class={link} href={site.tel}>{site.phone}</a>.</p>
+
+    <h2 class="mt-10 text-xl font-medium">Czat z asystentką</h2>
+    <p class="mt-3">Na czacie odpowiada automat, nie człowiek. Twoje pytanie wraz z ostatnią częścią rozmowy trafia na serwer strony, a stamtąd do firmy Groq z siedzibą w USA, która generuje odpowiedź. Serwer strony nie zapisuje rozmów.</p>
+    <p class="mt-3">Według <a class={link} href="https://console.groq.com/docs/your-data" target="_blank" rel="noopener">zasad firmy Groq</a> treść zapytań nie jest domyślnie przechowywana. Może być tymczasowo zapisana, do 30 dni, przy usuwaniu awarii lub badaniu nadużyć, a dłużej, jeśli wymaga tego prawo.</p>
+    <p class="mt-3">Czat jest dobrowolny i nie potrzebuje Twoich danych. Nie wpisuj w nim imienia, nazwiska, numeru telefonu ani informacji o zdrowiu. W takich sprawach zadzwoń.</p>
+
+    <h2 class="mt-10 text-xl font-medium">Adres IP</h2>
+    <p class="mt-3">Serwer używa adresu IP, żeby ograniczać liczbę zapytań i chronić czat przed nadużyciami. Licznik jest trzymany w pamięci serwera i znika po jego restarcie lub po upływie doby. Adres IP może też znaleźć się w technicznych logach serwera.</p>
+
+    <h2 class="mt-10 text-xl font-medium">Pliki cookie i pamięć przeglądarki</h2>
+    <p class="mt-3">Strona nie używa plików cookie ani narzędzi analitycznych. Przeglądarka zapamiętuje na czas jednej sesji tylko to, że podpowiedź czatu została już zamknięta.</p>
+
+    <h2 class="mt-10 text-xl font-medium">Linki zewnętrzne</h2>
+    <p class="mt-3">Po przejściu na Facebook, Instagram lub mapę obowiązują zasady prywatności tych serwisów.</p>
+
+    <h2 class="mt-10 text-xl font-medium">Podstawa i Twoje prawa</h2>
+    <p class="mt-3">Dane przetwarzamy na podstawie uzasadnionego interesu (art. 6 ust. 1 lit. f RODO): żeby odpowiadać na pytania i zabezpieczać stronę. Masz prawo dostępu do danych, ich sprostowania, usunięcia, ograniczenia przetwarzania i sprzeciwu, a także prawo skargi do Prezesa Urzędu Ochrony Danych Osobowych.</p>
+  </main>
+</Base>

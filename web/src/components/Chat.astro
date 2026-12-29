@@ -2,7 +2,7 @@
 import { site } from '../data/site';
 const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabiegu?', 'Jak się umówić?'];
 ---
-<div data-facebook={site.facebook} data-instagram={site.instagram} class="chat fixed right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:right-6 md:bottom-6">
+<div data-facebook={site.facebook} data-instagram={site.instagram} data-phone={site.phone} data-tel={site.tel} class="chat fixed right-5 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 md:right-6 md:bottom-6">
   <div id="chat-panel" class="panel" role="dialog" aria-label="Asystentka Odnowa">
     <div class="bg-ink px-5 py-4 text-white">
       <p class="font-serif text-lg">Asystentka Odnowa</p>
@@ -14,7 +14,8 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
         {questions.map((q) => <button type="button" class="chip">{q}</button>)}
       </div>
     </div>
-    <form class="flex gap-2 border-t border-line p-2" autocomplete="off">
+    <p class="border-t border-line px-4 pt-2 text-xs leading-snug text-muted">Wiadomości przetwarza firma Groq (USA). Nie wpisuj danych o zdrowiu. <a class="underline" href="/polityka-prywatnosci/">Polityka prywatności</a></p>
+    <form class="flex gap-2 p-2" autocomplete="off">
       <input class="min-w-0 flex-1 rounded-full bg-cream px-4 py-2 text-base" placeholder="Napisz wiadomość…" aria-label="Wiadomość" maxlength="1000" required />
       <button type="submit" class="btn btn-primary btn-sm">Wyślij</button>
     </form>
@@ -86,6 +87,8 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
 </style>
 
 <script>
+  import { format, recent, MAX_MESSAGE_CHARS, type Links, type Turn } from '../lib/chat';
+
   const root = document.querySelector<HTMLElement>('.chat')!;
   const panel = root.querySelector<HTMLElement>('#chat-panel')!;
   const toggle = root.querySelector<HTMLButtonElement>('.toggle')!;
@@ -162,67 +165,9 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
     return p;
   }
 
-  function inline(el: HTMLElement, text: string) {
-    text = text
-      .replace(/\s*\(?@?odnowa_salonurody_\)?/gi, '')
-      .replace(/\[([^\]]+)\]\([^)]*\)/g, '$1')
-      .replace(/https?:\/\/(?:www\.)?(facebook|instagram)\.com\S*?(?=[).,;]?(?:\s|$))/gi, (_, n) => (n.toLowerCase() === 'facebook' ? 'Facebook' : 'Instagram'));
-    text.split(/(\*\*[^*]+\*\*|789 ?324 ?044|Facebook[a-z]*|Instagram[a-z]*)/).forEach((part) => {
-      if (part.startsWith('**')) {
-        const strong = document.createElement('strong');
-        inline(strong, part.slice(2, -2));
-        el.append(strong);
-      } else if (/^(Facebook|Instagram)/.test(part)) {
-        const link = document.createElement('a');
-        link.href = root.dataset[part.startsWith('F') ? 'facebook' : 'instagram']!;
-        link.target = '_blank';
-        link.rel = 'noopener';
-        link.textContent = part;
-        el.append(link);
-      } else if (/^789 ?324 ?044$/.test(part)) {
-        const link = document.createElement('a');
-        link.href = 'tel:+48789324044';
-        link.textContent = part;
-        el.append(link);
-      } else {
-        el.append(part.replace(/\*([^*\s][^*]*)\*/g, '$1'));
-      }
-    });
-  }
-
-  function format(el: HTMLElement, text: string) {
-    el.replaceChildren();
-    let list: HTMLElement | null = null;
-    for (const line of text.split('\n').map((l) => l.trim())) {
-      const item = line.match(/^(?:([-*•])|\d+[.)])\s+(.*)/);
-      if (item) {
-        const tag = item[1] ? 'UL' : 'OL';
-        if (list?.tagName !== tag) el.append((list = document.createElement(tag)));
-        const li = document.createElement('li');
-        inline(li, item[2]);
-        list.append(li);
-      } else if (line && !/^[-*_]{3,}$/.test(line)) {
-        list = null;
-        const p = document.createElement('p');
-        const heading = line.match(/^#+\s*(.*)/);
-        inline(p, heading ? `**${heading[1].replaceAll('**', '')}**` : line);
-        el.append(p);
-      }
-    }
-  }
-
-  type Turn = { role: 'user' | 'assistant'; content: string };
-  const MAX_MESSAGES = 10;
-  const MAX_MESSAGE_CHARS = 4000;
-  const MAX_HISTORY_CHARS = 12000;
+  const { facebook, instagram, phone, tel } = root.dataset as Links & DOMStringMap;
+  const links: Links = { facebook, instagram, phone, tel };
   let history: Turn[] = [];
-
-  function recent(turns: Turn[]) {
-    const kept = turns.slice(-MAX_MESSAGES);
-    const length = () => kept.reduce((sum, t) => sum + t.content.length, 0);
-    while (kept.length > 1 && (kept[0].role !== 'user' || length() > MAX_HISTORY_CHARS)) kept.shift();
-    return kept;
-  }
 
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
@@ -241,15 +186,15 @@ const questions = ['Ile kosztuje stylizacja rzęs?', 'Jak dbać o rzęsy po zabi
         body: JSON.stringify({ messages }),
       });
       if (res.status === 429) {
-        format(pending, 'Za dużo pytań naraz. Spróbuj za chwilę albo zadzwoń: 789 324 044.');
+        format(pending, `Limit pytań na czacie został wyczerpany. Zadzwoń: ${phone}.`, links);
         return;
       }
       if (!res.ok) throw new Error(String(res.status));
       const { reply } = await res.json();
-      format(pending, reply);
+      format(pending, reply, links);
       history = [...messages, { role: 'assistant', content: reply.slice(0, MAX_MESSAGE_CHARS) }];
     } catch {
-      pending.textContent = 'Nie udało się odpowiedzieć. Zadzwoń: 789 324 044.';
+      pending.textContent = `Nie udało się odpowiedzieć. Zadzwoń: ${phone}.`;
     } finally {
       send.disabled = false;
       log.scrollTop = Math.min(log.scrollHeight - log.clientHeight, pending.offsetTop - log.offsetTop - 12);

@@ -4,15 +4,22 @@ import '../styles/global.css';
 import cover from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
 import { site } from '../data/site';
 
-const title = 'Odnowa – salon urody w Pieniężnie';
-const description = 'Odnowa – salon urody Pauli Bryndzi w Pieniężnie. Stylizacja rzęs i brwi, zabiegi na twarz i ciało. Cennik i kontakt.';
+interface Props {
+  title?: string;
+  description?: string;
+}
+
+const {
+  title = 'Odnowa – salon urody w Pieniężnie',
+  description = 'Odnowa – salon urody Pauli Bryndzi w Pieniężnie. Stylizacja rzęs i brwi, zabiegi na twarz i ciało. Cennik i kontakt.',
+} = Astro.props;
 const schema = {
   '@context': 'https://schema.org',
   '@type': 'BeautySalon',
   name: 'Odnowa Salon Urody',
   description,
   address: { '@type': 'PostalAddress', streetAddress: 'ul. Dworcowa 17b', addressLocality: 'Pieniężno', addressCountry: 'PL' },
-  telephone: '+48789324044',
+  telephone: site.telephone,
   email: site.email,
   url: 'https://odnowa.pl',
   sameAs: [site.facebook, site.instagram],
@@ -34,7 +41,7 @@ const ogImage = new URL(og.src, Astro.site).href;
     <meta property="og:site_name" content="Odnowa" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:url" content={new URL('/', Astro.site).href} />
+    <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site).href} />
     <meta property="og:image" content={ogImage} />
     <meta property="og:image:width" content="1080" />
     <meta property="og:image:height" content="567" />

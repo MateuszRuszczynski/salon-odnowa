@@ -36,7 +36,10 @@ import { site } from '../data/site';
   </div>
 </section>
 <footer class="border-t border-white/15 bg-ink pt-8 pb-[calc(6.5rem+env(safe-area-inset-bottom))] text-sm text-white/60 md:pb-8">
-  <p class="wrap">© {new Date().getFullYear()} Odnowa · Salon urody Pauli Bryndzi</p>
+  <div class="wrap flex flex-wrap justify-between gap-x-6 gap-y-2">
+    <p>© {new Date().getFullYear()} Odnowa · Salon urody Pauli Bryndzi</p>
+    <a class="underline" href="/polityka-prywatnosci/">Polityka prywatności</a>
+  </div>
 </footer>
 <div class="glass fixed inset-x-0 bottom-0 z-30 border-t border-line pt-3 pr-20 pb-[max(0.75rem,env(safe-area-inset-bottom))] pl-5 md:hidden">
   <a href={site.tel} class="btn btn-primary w-full px-3!">Zadzwoń: {site.phone}</a>

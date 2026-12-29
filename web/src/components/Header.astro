@@ -1,5 +1,6 @@
 ---
 import { nav, site } from '../data/site';
+import Logo from './Logo.astro';
 ---
 <div id="top-sentinel" class="absolute top-0 h-2 w-px" aria-hidden="true"></div>
 <header class="site-header sticky top-0 z-40 pt-3">
@@ -7,9 +8,7 @@ import { nav, site } from '../data/site';
     <div class="bar relative flex h-14 items-center justify-between rounded-full pr-2 pl-2 lg:grid lg:grid-cols-[1fr_auto_1fr]">
       <a href="#" class="flex items-center gap-2.5 justify-self-start rounded-full pr-2" aria-label="Odnowa, salon urody – początek strony">
         <span class="grid size-10 place-items-center rounded-full bg-ink">
-          <svg viewBox="0 0 32 32" class="size-8" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-            <path class="text-gold-light" d="M5 12c5 8 17 8 22 0M8.5 16 6 20M13 18l-1 4.5M19 18l1 4.5M23.500 16l2.500 4" />
-          </svg>
+          <Logo class="w-7 text-gold-light" />
         </span>
         <span class="leading-none">
           <span class="block font-serif text-[1.35rem] tracking-[0.18em]">ODNOWA</span>

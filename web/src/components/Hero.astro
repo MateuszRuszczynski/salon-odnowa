@@ -2,6 +2,7 @@
 import { Image } from 'astro:assets';
 import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
 import { site } from '../data/site';
+import Logo from './Logo.astro';
 ---
 <section class="hero wrap grid items-center gap-12 pt-8 pb-14 md:grid-cols-[1.05fr_1fr] md:gap-10 md:py-10">
   <div class="text-center md:text-left">
@@ -10,12 +11,7 @@ import { site } from '../data/site';
       <span class="line"><span style="--delay: 170ms">na <em class="text-gold not-italic">piękno.</em></span></span>
     </h1>
 
-    <svg viewBox="0 0 220 40" class="lash mx-auto mt-3 h-9 w-52 text-gold-light md:mx-0" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true">
-      <path pathLength="1" style="--delay: 500ms" d="M4 8C60 32 160 32 216 8" />
-      {['M42 21l-9 11', 'M68 25l-6 12', 'M96 27l-2 12', 'M124 27l2 12', 'M152 25l6 12', 'M178 21l9 11'].map((d, i) => (
-        <path pathLength="1" style={`--delay: ${900 + i * 50}ms`} d={d} />
-      ))}
-    </svg>
+    <Logo animated class="mx-auto mt-5 h-20 w-auto text-gold md:mx-0 md:h-24" />
 
     <p class="lead enter mx-auto mt-5 max-w-md md:mx-0" style="--delay: 260ms">
       Rzęsy, brwi i pielęgnacja twarzy, dobierane indywidualnie i z dbałością o każdy detal.
@@ -40,7 +36,7 @@ import { site } from '../data/site';
     </div>
     <a href="#opisy" class="badge glass absolute bottom-5 left-1/2 -translate-x-1/2 rounded-2xl px-6 py-3 text-center whitespace-nowrap md:-left-8 md:translate-x-0">
       <span class="block font-serif text-xl">Stylizacja rzęs</span>
-      <span class="block text-sm font-medium text-gold">od 160 zł</span>
+      <span class="block text-sm font-medium text-gold">190 zł</span>
     </a>
   </div>
 </section>
@@ -60,8 +56,6 @@ import { site } from '../data/site';
   .line > span { display: block; animation: rise 700ms var(--ease-out) var(--delay) both; }
   @keyframes rise { from { transform: translateY(110%); } }
 
-  .lash path { stroke-dasharray: 1; animation: draw 500ms var(--ease-out) var(--delay) both; }
-  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
 
   .photo { animation: fade-in 500ms ease both; }
   .photo :global(img) { animation: settle 1200ms var(--ease-out) both; }
@@ -74,6 +68,6 @@ import { site } from '../data/site';
 
   @media (prefers-reduced-motion: reduce) {
     .line > span, .halo, .badge { animation-name: fade-in; }
-    .lash path, .photo :global(img) { animation: none; }
+    .photo :global(img) { animation: none; }
   }
 </style>

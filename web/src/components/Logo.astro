@@ -1,0 +1,43 @@
+---
+import path from '../assets/logo-path.txt?raw';
+
+interface Props {
+  class?: string;
+  animated?: boolean;
+}
+
+const { class: className, animated = false } = Astro.props;
+
+const lashes = [
+  'M780 510L712 600', 'M815 522L752 592', 'M838 535L786 608', 'M862 545L812 652', 'M884 548L848 640',
+  'M902 550L864 698', 'M922 550L902 700', 'M946 550L938 710', 'M968 550L978 714', 'M990 550L1032 728',
+  'M1012 548L1064 696', 'M1032 542L1100 700', 'M1050 534L1168 688', 'M1066 524L1192 664', 'M1082 514L1204 636',
+  'M1096 502L1284 596', 'M1108 488L1300 566', 'M1122 470L1336 520', 'M1140 450L1338 492',
+];
+---
+<svg viewBox="700 244 644 492" class:list={[className, { animated }]} fill="currentColor" aria-hidden="true">
+  {animated && (
+    <mask id="logo-draw" maskUnits="userSpaceOnUse" x="700" y="244" width="644" height="492">
+      <path class="draw" style="--delay: 500ms" pathLength="1" stroke-width="64" d="M752 474C850 385 960 330 1100 316S1230 290 1282 246" />
+      <path class="draw" style="--delay: 850ms" pathLength="1" stroke-width="44" d="M1274 256C1230 322 1180 388 1126 434" />
+      <path class="draw" style="--delay: 700ms" pathLength="1" stroke-width="84" d="M710 600C722 520 762 495 812 510C880 546 940 558 1000 548C1080 528 1124 484 1148 438S1200 370 1246 338" />
+      {lashes.map((d, i) => <path class="draw" style={`--delay: ${1100 + i * 40}ms`} pathLength="1" stroke-width="64" d={d} />)}
+      <rect class="rest" x="700" y="244" width="644" height="492" fill="#fff" />
+    </mask>
+  )}
+  <path d={path} mask={animated ? 'url(#logo-draw)' : undefined} />
+</svg>
+
+<style>
+  .draw { fill: none; stroke: #fff; stroke-dasharray: 1; }
+  .rest { opacity: 0; }
+  .animated .draw { animation: draw 500ms var(--ease-out) var(--delay) both; }
+  .animated .rest { animation: rest 300ms ease 2200ms both; }
+  @keyframes draw { from { stroke-dashoffset: 1; opacity: 0; } 1% { opacity: 1; } }
+  @keyframes rest { to { opacity: 1; } }
+
+  @media (prefers-reduced-motion: reduce) {
+    .animated .draw { animation: none; }
+    .animated .rest { animation: none; opacity: 1; }
+  }
+</style>

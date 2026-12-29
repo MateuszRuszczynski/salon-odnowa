@@ -4,10 +4,7 @@ import big from '../assets/instagram-02-rzesy.jpg';
 import brows from '../assets/instagram-07-lifting-rzes-laminacja-brwi-przed-po.jpg';
 import lamination from '../assets/instagram-04-laminacja-brwi-i-rzesy.jpg';
 import peptide from '../assets/instagram-05-terapia-peptydowa-przed-po.jpg';
-import face from '../assets/facebook-03-zabieg-na-twarz-przed-po.jpg';
-import wide from '../assets/facebook-06-rzesy-8d.jpg';
 import eye from '../assets/facebook-05-rzesy-i-brwi-zblizenie.jpg';
-import eightd from '../assets/instagram-06-rzesy-8d.jpg';
 import { site } from '../data/site';
 
 const shots = [
@@ -15,10 +12,7 @@ const shots = [
   { src: brows, label: 'Lifting rzęs i laminacja brwi, przed i po' },
   { src: lamination, label: 'Laminacja brwi' },
   { src: peptide, label: 'Terapia peptydowa, przed i po' },
-  { src: face, label: 'Zabieg na twarz, przed i po' },
-  { src: wide, label: 'Rzęsy 8D', span: 'col-span-2' },
   { src: eye, label: 'Rzęsy i brwi' },
-  { src: eightd, label: 'Rzęsy 8D z bliska' },
 ];
 const items = await Promise.all(
   shots.map(async (s) => ({ ...s, full: (await getImage({ src: s.src, width: Math.min(s.src.width, 1400) })).src })),

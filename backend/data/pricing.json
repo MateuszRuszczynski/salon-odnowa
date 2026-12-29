@@ -5,12 +5,12 @@
     "items": [
       {
         "name": "Stylizacja rzęs",
-        "price": "od 160 zł",
+        "price": "190 zł",
         "note": "1:1, objętość, mega volume, wispy, mokry efekt, 8D"
       },
       {
         "name": "Lifting rzęs",
-        "price": "od 120 zł",
+        "price": "120 zł",
         "note": "Unosi i podkręca naturalne rzęsy"
       },
       {
@@ -30,9 +30,16 @@
         "price": "60 zł"
       },
       {
-        "name": "Depilacja wąsika, brwi lub uszu",
-        "price": "30 zł",
-        "note": "Cena za każdy obszar"
+        "name": "Depilacja woskiem: wąsik",
+        "price": "30 zł"
+      },
+      {
+        "name": "Depilacja woskiem: brwi",
+        "price": "30 zł"
+      },
+      {
+        "name": "Depilacja woskiem: uszy",
+        "price": "30 zł"
       }
     ]
   },
@@ -42,82 +49,58 @@
     "items": [
       {
         "name": "Oczyszczanie wodorowe",
-        "price": "150–200 zł",
+        "price": "200 zł",
         "note": "Oczyszcza, odświeża i nawilża"
       },
       {
-        "name": "Peeling kawitacyjny",
-        "price": "100–150 zł"
+        "name": "Oczyszczanie wodorowe z kwasami",
+        "price": "250 zł"
       },
       {
-        "name": "Peeling chemiczny Peel Mission",
-        "price": "200–250 zł",
-        "note": "Niedoskonałości, przebarwienia, struktura skóry"
+        "name": "Peeling kawitacyjny z maską LED",
+        "price": "180 zł"
+      },
+      {
+        "name": "RF bezigłowa",
+        "price": "150 zł"
       },
       {
         "name": "Mikrodermabrazja",
         "price": "200 zł"
       },
       {
-        "name": "Fala radiowa bezigłowa",
-        "price": "150 zł"
-      },
-      {
-        "name": "Mezoterapia mikroigłowa",
-        "price": "od 300 zł",
+        "name": "Mezoterapia mikroigłowa z retinolem lub ampułką",
+        "price": "320 zł",
         "note": "Jędrność i elastyczność skóry"
       },
       {
-        "name": "Mezoterapia bezigłowa",
-        "price": "250 zł"
-      },
-      {
         "name": "Mezoterapia igłowa",
-        "price": "wycena indywidualna",
+        "price": "350 zł",
         "note": "Po kwalifikacji"
       },
       {
         "name": "Zabieg bankietowy",
-        "price": "od 200 zł",
+        "price": "250 zł",
         "note": "Przed ważnym wydarzeniem"
       },
       {
-        "name": "Terapia światłem LED",
-        "price": "wycena indywidualna"
+        "name": "Zabieg liftingujący",
+        "price": "350 zł"
+      },
+      {
+        "name": "Peeling chemiczny",
+        "price": "200 zł",
+        "note": "Przebarwienia, nawilżenie, wygładzenie"
       }
     ]
   },
   {
-    "id": "dlonie-cialo",
-    "label": "Dłonie i ciało",
+    "id": "cialo",
+    "label": "Ciało",
     "items": [
       {
-        "name": "Manicure żelowy",
-        "price": "90 zł"
-      },
-      {
-        "name": "Hybryda",
-        "price": "80 zł"
-      },
-      {
-        "name": "Pedicure z opracowaniem stóp",
-        "price": "80 zł"
-      },
-      {
-        "name": "Parafina na dłonie",
-        "price": "50 zł"
-      },
-      {
-        "name": "Mezoterapia mikroigłowa dłoni",
-        "price": "150 zł"
-      },
-      {
-        "name": "Mezoterapia mikroigłowa skóry głowy",
-        "price": "200 zł"
-      },
-      {
         "name": "Presoterapia – drenaż limfatyczny",
-        "price": "50–100 zł",
+        "price": "80 zł",
         "note": "Na uczucie ciężkości nóg"
       }
     ]

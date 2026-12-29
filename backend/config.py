@@ -13,6 +13,7 @@ class Settings(BaseSettings):
 
     groq_api_key: SecretStr | None = None
     groq_model: str = "openai/gpt-oss-120b"
+    groq_fallback_model: str = "openai/gpt-oss-20b"
     groq_reasoning_effort: Literal["", "low", "medium", "high"] = "low"
     groq_max_tokens: int = 1024
     groq_temperature: float = 0.7

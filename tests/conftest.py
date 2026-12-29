@@ -24,14 +24,17 @@ class FakeGroqApi:
         self.status = 200
         self.finish_reason = "stop"
         self.has_choices = True
+        self.failing_models: dict[str, int] = {}
         self.error: type[httpx.TransportError] | None = None
 
     def handle(self, request: httpx.Request) -> httpx.Response:
-        self.requests.append(json.loads(request.content))
+        body = json.loads(request.content)
+        self.requests.append(body)
         if self.error:
             raise self.error("simulated failure", request=request)
-        if self.status != 200:
-            return httpx.Response(self.status, json={})
+        status = self.failing_models.get(body["model"], self.status)
+        if status != 200:
+            return httpx.Response(status, json={}, headers={"retry-after": "30"})
         message = {"role": "assistant", "content": self.reply}
         choice = {"index": 0, "finish_reason": self.finish_reason, "message": message}
         return httpx.Response(
@@ -49,6 +52,8 @@ class FakeGroqApi:
 @pytest.fixture(autouse=True)
 def isolated_app(monkeypatch: pytest.MonkeyPatch) -> Iterator[None]:
     monkeypatch.setattr(settings, "groq_api_key", None)
+    monkeypatch.setattr(settings, "groq_model", "primary-model")
+    monkeypatch.setattr(settings, "groq_fallback_model", "fallback-model")
     monkeypatch.setattr(settings, "chat_rate_limit", "10/minute")
     monkeypatch.setattr(settings, "chat_daily_limit", "500/day")
     monkeypatch.setattr(groq_client, "_client", None)

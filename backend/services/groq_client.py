@@ -1,7 +1,7 @@
 import logging
 
-from groq import AsyncGroq, GroqError, omit
-from groq.types.chat import ChatCompletionMessageParam
+from groq import AsyncGroq, AuthenticationError, GroqError, omit
+from groq.types.chat import ChatCompletion, ChatCompletionMessageParam
 
 from backend.config import settings
 from backend.content import contact
@@ -43,17 +43,37 @@ def build_messages(
     return messages
 
 
-async def chat_completion(system_prompt: str, history: list[ChatMessage]) -> str:
+async def request_completion(
+    client: AsyncGroq, model: str, messages: list[ChatCompletionMessageParam]
+) -> ChatCompletion:
+    return await client.chat.completions.create(
+        model=model,
+        max_completion_tokens=settings.groq_max_tokens,
+        temperature=settings.groq_temperature,
+        reasoning_effort=settings.groq_reasoning_effort or omit,
+        messages=messages,
+    )
+
+
+async def request_with_fallback(messages: list[ChatCompletionMessageParam]) -> ChatCompletion:
     client = get_client()
+    fallback = settings.groq_fallback_model
+    if not fallback:
+        return await request_completion(client, settings.groq_model, messages)
 
     try:
-        response = await client.chat.completions.create(
-            model=settings.groq_model,
-            max_completion_tokens=settings.groq_max_tokens,
-            temperature=settings.groq_temperature,
-            reasoning_effort=settings.groq_reasoning_effort or omit,
-            messages=build_messages(system_prompt, history),
-        )
+        primary = client.with_options(max_retries=0)
+        return await request_completion(primary, settings.groq_model, messages)
+    except AuthenticationError:
+        raise
+    except GroqError as exc:
+        logger.warning("Primary model failed with %s, using the fallback.", type(exc).__name__)
+        return await request_completion(client, fallback, messages)
+
+
+async def chat_completion(system_prompt: str, history: list[ChatMessage]) -> str:
+    try:
+        response = await request_with_fallback(build_messages(system_prompt, history))
     except GroqError as exc:
         logger.exception("Groq API call failed.")
         raise LLMUnavailableError from exc

@@ -76,6 +76,7 @@ Adres strony do podglądu linków jest brany przy buildzie z `SITE_URL`, a bez n
 |---|---|---|
 | `GROQ_API_KEY` | brak | klucz API Groq |
 | `GROQ_MODEL` | `openai/gpt-oss-120b` | model odpowiadający na czacie |
+| `GROQ_FALLBACK_MODEL` | `openai/gpt-oss-20b` | model zapasowy, gdy główny odmówi lub nie odpowie; pusta wartość wyłącza |
 | `GROQ_REASONING_EFFORT` | `low` | `low`, `medium` lub `high`; pusta wartość dla modeli bez tej opcji |
 | `CHAT_RATE_LIMIT` | `10/day` | limit zapytań z jednego adresu IP |
 | `CHAT_DAILY_LIMIT` | `100/day` | wspólny limit dla wszystkich |
@@ -124,6 +125,7 @@ Testy nie łączą się z Groq: odpowiedzi modelu udaje `httpx.MockTransport`. T
 - **Historia rozmowy po stronie przeglądarki:** serwer nie przechowuje rozmów i nie potrzebuje bazy danych. Historię można sfałszować, dlatego rola `system` jest odrzucana, a rozmiar ograniczony.
 - **Limit na IP sprawdzany przed wspólnym:** zablokowany klient nie zużywa wspólnej puli, a dzienny limit na IP ogranicza jedną osobę do dziesiątej części puli.
 - **Model `openai/gpt-oss-120b`:** ma w Groq status produkcyjny (modele Preview mogą zniknąć z krótkim wyprzedzeniem) i w próbie ośmiu pytań po polsku nie wymyślał cen ani usług. Zdarza mu się pominąć pozycję przy pytaniu o kilka zabiegów naraz.
+- **Model zapasowy:** gdy główny zwróci błąd (np. limit minutowy), serwer od razu pyta `openai/gpt-oss-20b` zamiast czekać. Groq liczy limity osobno dla każdego modelu. Zły klucz API nie uruchamia zapasu. Oba modele muszą obsługiwać to samo `GROQ_REASONING_EFFORT`.
 - **Jedno źródło danych:** ceny, FAQ i telefon leżą w `backend/data/` i korzystają z nich strona oraz czat. Brak ceny dla karty zabiegu przerywa build.
 
 ## Ograniczenia
